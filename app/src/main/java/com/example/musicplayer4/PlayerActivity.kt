@@ -10,35 +10,35 @@ import android.os.Handler
 import android.os.IBinder
 import android.os.Looper
 import android.widget.SeekBar
+import androidx.core.content.ContextCompat
 import com.bumptech.glide.Glide
 import com.bumptech.glide.request.RequestOptions
 import com.example.musicplayer4.databinding.ActivityPlayerBinding
 
-class PlayerActivity : AppCompatActivity(), MediaPlayer.OnCompletionListener {
-    private lateinit var runnable: Runnable
+class PlayerActivity : AppCompatActivity(),ServiceConnection, MediaPlayer.OnCompletionListener {
     companion object {
         lateinit var musicListPA: ArrayList<Music>
         var songPosition: Int = 0
         var isPlaying: Boolean = false
-        var mediaPlayer: MediaPlayer? = null
+        var musicService: MusicService? = null
+        var repeat:Boolean = false
+        var shuffle:Boolean = false
+        lateinit var binding: ActivityPlayerBinding
     }
-
-    private lateinit var binding: ActivityPlayerBinding
+    private lateinit var runnable: Runnable
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityPlayerBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        /*val intentService = Intent(this, MusicService::class.java)
+        val intentService = Intent(this, MusicService::class.java)
         bindService(intentService, this, BIND_AUTO_CREATE)
-        startService(intentService)*/
+        startService(intentService)
         songPosition = intent.getIntExtra("index", 0)
         when (intent.getStringExtra("class")) {
             "MusicAdapter" -> {
                 musicListPA = ArrayList()
                 musicListPA.addAll(MainActivity.MusicListMA)
                 setLayout()
-                createMediaPlayer()
-                seekBarSetup()
             }
         }
         binding.playPauseBtnPA.setOnClickListener {
@@ -53,7 +53,7 @@ class PlayerActivity : AppCompatActivity(), MediaPlayer.OnCompletionListener {
         }
         binding.seekBarPA.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener{
             override fun onProgressChanged(p0: SeekBar?, p1: Int, p2: Boolean) {
-                if(p2) mediaPlayer!!.seekTo(p1)
+                if(p2) musicService!!.mediaPlayer!!.seekTo(p1)
 
             }
 
@@ -65,18 +65,39 @@ class PlayerActivity : AppCompatActivity(), MediaPlayer.OnCompletionListener {
         binding.button.setOnClickListener{
             finish()
         }
+        binding.repeatBtnPA.setOnClickListener {
+            if(!repeat){
+                repeat = true
+                binding.repeatBtnPA.setColorFilter(ContextCompat.getColor(this, R.color.cool_green))
+            }else{
+                repeat = false
+                binding.repeatBtnPA.setColorFilter(ContextCompat.getColor(this, R.color.black))
+            }
+        }
+        binding.shuffleBtnPA.setOnClickListener{
+            if(!shuffle){
+                shuffle = true
+                binding.shuffleBtnPA.setColorFilter(ContextCompat.getColor(this, R.color.cool_green))
+            }
+            else{
+                shuffle = false
+                binding.shuffleBtnPA.setColorFilter(ContextCompat.getColor(this, R.color.black))
+            }
+        }
     }
 
     private fun playMusic() {
         binding.playPauseBtnPA.setIconResource(R.drawable.pause_icon)
+        musicService!!.showNotification(R.drawable.pause_icon)
         isPlaying = true
-        mediaPlayer!!.start()
+        musicService!!.mediaPlayer!!.start()
     }
 
     private fun pauseMusic() {
         binding.playPauseBtnPA.setIconResource(R.drawable.play_icon)
+        musicService!!.showNotification(R.drawable.play_icon)
         isPlaying = false
-        mediaPlayer!!.pause()
+        musicService!!.mediaPlayer!!.pause()
     }
 
     private fun setLayout() {
@@ -89,18 +110,19 @@ class PlayerActivity : AppCompatActivity(), MediaPlayer.OnCompletionListener {
 
     private fun createMediaPlayer() {
         try {
-            if (mediaPlayer == null) mediaPlayer = MediaPlayer()
-            mediaPlayer!!.reset()
-            mediaPlayer!!.setDataSource(musicListPA[songPosition].path)
-            mediaPlayer!!.prepare()
-            mediaPlayer!!.start()
+            if (musicService!!.mediaPlayer == null) musicService!!.mediaPlayer = MediaPlayer()
+            musicService!!.mediaPlayer!!.reset()
+            musicService!!.mediaPlayer!!.setDataSource(musicListPA[songPosition].path)
+            musicService!!.mediaPlayer!!.prepare()
+            musicService!!.mediaPlayer!!.start()
             isPlaying = true
             binding.playPauseBtnPA.setIconResource(R.drawable.pause_icon)
-            binding.tvSeekBarStart.text = formatDuration(mediaPlayer!!.currentPosition.toLong())
-            binding.tvSeekBarEnd.text = formatDuration(mediaPlayer!!.duration.toLong())
+            musicService!!.showNotification(R.drawable.pause_icon)
+            binding.tvSeekBarStart.text = formatDuration(musicService!!.mediaPlayer!!.currentPosition.toLong())
+            binding.tvSeekBarEnd.text = formatDuration(musicService!!.mediaPlayer!!.duration.toLong())
             binding.seekBarPA.progress = 0
-            binding.seekBarPA.max = mediaPlayer!!.duration
-            mediaPlayer!!.setOnCompletionListener(this)
+            binding.seekBarPA.max = musicService!!.mediaPlayer!!.duration
+            musicService!!.mediaPlayer!!.setOnCompletionListener(this)
         } catch (e: Exception) {
             return
         }
@@ -118,40 +140,24 @@ class PlayerActivity : AppCompatActivity(), MediaPlayer.OnCompletionListener {
         }
     }
 
-    private fun setSongPosition(increment: Boolean) {
-        if (increment) {
-            if (musicListPA.size - 1 == songPosition) songPosition = 0
-            else ++songPosition
-        } else {
-            if (0 == musicListPA.size - 1) songPosition = musicListPA.size - 1
-            else --songPosition
-        }
-    }
-
-
     override fun onCompletion(p0: MediaPlayer?) {
         setSongPosition(increment = true)
         createMediaPlayer()
+        setLayout()
     }
 
-    /*override fun onServiceConnected(p0: ComponentName?, p1: IBinder?) {
+    override fun onServiceConnected(p0: ComponentName?, p1: IBinder?) {
         val binder = p1 as MusicService.MyBinder
         musicService = binder.currentService()
         createMediaPlayer()
-        seekBarSetup()
+        musicService!!.seekBarSetup()
     }
 
     override fun onServiceDisconnected(p0: ComponentName?) {
         musicService = null
-    }*/
-
-    fun seekBarSetup() {
-        runnable = Runnable {
-            binding.tvSeekBarStart.text = formatDuration(mediaPlayer!!.currentPosition.toLong())
-            binding.seekBarPA.progress = mediaPlayer!!.currentPosition
-            Handler(Looper.getMainLooper()).postDelayed(runnable, 200)
-        }
-        Handler(Looper.getMainLooper()).postDelayed(runnable, 0)
     }
+
+
+
 
 }
