@@ -11,6 +11,14 @@
     <string name="timer_btn">Timer</string>
     <string name="share_btn">Share</string>
     <string name="total_songs">Total Songs</string>
+    <string name="playlist_name">Playlist Name</string>
+    <string name="playlist_delete">Delete</string>
+    <string name="song_img">Song Image</string>
+    <string name="playlist_note">Tip: Click On ➕ To Create New Playlist. </string>
+    <string name="playlist_btn">Playlists</string>
+    <string name="user_name">Your Name</string>
+    <string name="remove_all">Remove All</string>
+    <string name="add_song">Add</string>
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
 </resources>

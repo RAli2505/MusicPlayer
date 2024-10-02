@@ -1,5 +1,6 @@
 package com.example.musicplayer4
 
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
@@ -34,6 +35,9 @@ class MainActivity : AppCompatActivity() {
         musicAdapter = MusicAdapter(this@MainActivity, MusicListMA)
         binding.musicRV.adapter = musicAdapter
         binding.totalSongs.text  = "Total Songs : "+musicAdapter.itemCount
+        binding.button2.setOnClickListener {
+            startActivity(Intent(this@MainActivity, PlaylistActivity::class.java))
+        }
     }
     private fun requestRuntimePermission() :Boolean{
         if(Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU){
