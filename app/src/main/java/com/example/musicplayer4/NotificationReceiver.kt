@@ -28,6 +28,7 @@ class NotificationReceiver: BroadcastReceiver() {
         PlayerActivity.musicService!!.showNotification(R.drawable.pause_icon)
         PlayerActivity.binding.playPauseBtnPA.setIconResource(R.drawable.pause_icon)
         //for handling app crash during notification play - pause btn (While app opened through intent
+        NowPlaying.binding.playPauseBtnNP.setIconResource(R.drawable.pause_icon)
     }
 
     private fun pauseMusic(){
@@ -36,6 +37,7 @@ class NotificationReceiver: BroadcastReceiver() {
         PlayerActivity.musicService!!.showNotification(R.drawable.play_icon)
         PlayerActivity.binding.playPauseBtnPA.setIconResource(R.drawable.play_icon)
         //for handling app crash during notification play - pause btn (While app opened through intent)
+        NowPlaying.binding.playPauseBtnNP.setIconResource(R.drawable.play_icon)
     }
     private fun prevNextSong(increment: Boolean,context: Context) {
         setSongPosition(increment = increment)
@@ -45,6 +47,11 @@ class NotificationReceiver: BroadcastReceiver() {
             .apply(RequestOptions().placeholder(R.drawable.nota_icon).centerCrop())
             .into(PlayerActivity.binding.songImgPA)
         PlayerActivity.binding.songNamePA.text = PlayerActivity.musicListPA[PlayerActivity.songPosition].title
+        Glide.with(context)
+            .load(PlayerActivity.musicListPA[PlayerActivity.songPosition].artUri)
+            .apply(RequestOptions().placeholder(R.drawable.nota_icon).centerCrop())
+            .into(NowPlaying.binding.songImgNP)
+        NowPlaying.binding.songNameNP.text = PlayerActivity.musicListPA[PlayerActivity.songPosition].title
         playMusic()
     }
 

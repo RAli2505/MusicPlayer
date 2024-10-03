@@ -24,6 +24,7 @@ class PlayerActivity : AppCompatActivity(),ServiceConnection, MediaPlayer.OnComp
         var repeat:Boolean = false
         var shuffle:Boolean = false
         lateinit var binding: ActivityPlayerBinding
+        var nowPlayingId: String = ""
     }
     private lateinit var runnable: Runnable
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -35,6 +36,15 @@ class PlayerActivity : AppCompatActivity(),ServiceConnection, MediaPlayer.OnComp
         startService(intentService)
         songPosition = intent.getIntExtra("index", 0)
         when (intent.getStringExtra("class")) {
+            "NowPlaying"->{
+                setLayout()
+                binding.tvSeekBarStart.text = formatDuration(musicService!!.mediaPlayer!!.currentPosition.toLong())
+                binding.tvSeekBarEnd.text = formatDuration(musicService!!.mediaPlayer!!.duration.toLong())
+                binding.seekBarPA.progress = musicService!!.mediaPlayer!!.currentPosition
+                binding.seekBarPA.max = musicService!!.mediaPlayer!!.duration
+                if(isPlaying) binding.playPauseBtnPA.setIconResource(R.drawable.pause_icon)
+                else binding.playPauseBtnPA.setIconResource(R.drawable.play_icon)
+            }
             "MusicAdapter" -> {
                 musicListPA = ArrayList()
                 musicListPA.addAll(MainActivity.MusicListMA)
@@ -144,6 +154,14 @@ class PlayerActivity : AppCompatActivity(),ServiceConnection, MediaPlayer.OnComp
         setSongPosition(increment = true)
         createMediaPlayer()
         setLayout()
+
+        //for refreshing now playing image & text on song completion
+        NowPlaying.binding.songNameNP.isSelected = true
+        Glide.with(applicationContext)
+            .load(musicListPA[songPosition].artUri)
+            .apply(RequestOptions().placeholder(R.drawable.music_player_icon_slash_screen).centerCrop())
+            .into(NowPlaying.binding.songImgNP)
+        NowPlaying.binding.songNameNP.text = musicListPA[songPosition].title
     }
 
     override fun onServiceConnected(p0: ComponentName?, p1: IBinder?) {
