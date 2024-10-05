@@ -14,6 +14,7 @@ import androidx.appcompat.widget.SearchView
 import androidx.core.app.ActivityCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.musicplayer4.databinding.ActivityMainBinding
+import com.google.gson.GsonBuilder
 import java.io.File
 
 class MainActivity : AppCompatActivity() {
@@ -25,16 +26,13 @@ class MainActivity : AppCompatActivity() {
         val sortingList = arrayOf(
             MediaStore.Audio.Media.DATE_ADDED + " DESC", MediaStore.Audio.Media.TITLE,
             MediaStore.Audio.Media.SIZE + " DESC")
-        lateinit var musicListSearch : ArrayList<Music>
-        var search: Boolean = false
-        var themeIndex: Int = 0
+
     }
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         requestRuntimePermission()
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        search = false
         MusicListMA = getAllAudio()
         binding.musicRV.setHasFixedSize(true)
         binding.musicRV.setItemViewCacheSize(13)
@@ -44,6 +42,13 @@ class MainActivity : AppCompatActivity() {
         binding.totalSongs.text  = "Total Songs : "+musicAdapter.itemCount
         binding.button2.setOnClickListener {
             startActivity(Intent(this@MainActivity, PlaylistActivity::class.java))
+        }
+        PlaylistActivity.musicPlaylist = MusicPlaylist()
+        val editor = getSharedPreferences("FAVOURITES", MODE_PRIVATE)
+        val jsonStringPlaylist = editor.getString("MusicPlaylist", null)
+        if(jsonStringPlaylist != null){
+            val dataPlaylist: MusicPlaylist = GsonBuilder().create().fromJson(jsonStringPlaylist, MusicPlaylist::class.java)
+            PlaylistActivity.musicPlaylist = dataPlaylist
         }
     }
     private fun requestRuntimePermission() :Boolean{
@@ -125,25 +130,13 @@ class MainActivity : AppCompatActivity() {
         }
         return tempList
     }
-    override fun onCreateOptionsMenu(menu: Menu?): Boolean {
-        menuInflater.inflate(R.menu.search_view_menu, menu)
 
-        val searchView = menu?.findItem(R.id.searchView)?.actionView as SearchView
-        searchView.setOnQueryTextListener(object : SearchView.OnQueryTextListener{
-            override fun onQueryTextSubmit(query: String?): Boolean = true
-            override fun onQueryTextChange(newText: String?): Boolean {
-                musicListSearch = ArrayList()
-                if(newText != null){
-                    val userInput = newText.lowercase()
-                    for (song in MusicListMA)
-                        if(song.title.lowercase().contains(userInput))
-                            musicListSearch.add(song)
-                    search = true
-                    musicAdapter.updateMusicList(searchList = musicListSearch)
-                }
-                return true
-            }
-        })
-        return super.onCreateOptionsMenu(menu)
+    override fun onResume() {
+        super.onResume()
+        //for storing favourites data using shared preferences
+        val editor = getSharedPreferences("FAVOURITES", MODE_PRIVATE).edit()
+        val jsonStringPlaylist = GsonBuilder().create().toJson(PlaylistActivity.musicPlaylist)
+        editor.putString("MusicPlaylist", jsonStringPlaylist)
+        editor.apply()
     }
 }

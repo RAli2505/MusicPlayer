@@ -49,3 +49,14 @@ fun setSongPosition(increment: Boolean) {
     }
     if (PlayerActivity.shuffle) PlayerActivity.songPosition = Random.nextInt(PlayerActivity.musicListPA.size)
 }
+fun checkPlaylist(playlist: ArrayList<Music>): ArrayList<Music> {
+    val indicesToRemove = mutableListOf<Int>()
+
+    playlist.forEachIndexed { index, music ->
+        if (!File(music.path).exists()) indicesToRemove.add(index)
+    }
+
+    indicesToRemove.sortDescending()
+    indicesToRemove.forEach { index -> playlist.removeAt(index) }
+    return playlist
+}

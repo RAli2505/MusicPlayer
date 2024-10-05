@@ -24,11 +24,13 @@
         <activity
             android:name=".PlaylistDetails"
             android:configChanges="uiMode|orientation"
+            android:exported="false"
             android:screenOrientation="sensorPortrait"
             tools:ignore="DiscouragedApi,LockedOrientationActivity" />
         <activity
             android:name=".PlaylistActivity"
             android:configChanges="uiMode|orientation"
+            android:exported="false"
             android:screenOrientation="sensorPortrait"
             tools:ignore="DiscouragedApi,LockedOrientationActivity" />
         <activity

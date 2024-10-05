@@ -50,6 +50,8 @@ class PlayerActivity : AppCompatActivity(),ServiceConnection, MediaPlayer.OnComp
                 musicListPA.addAll(MainActivity.MusicListMA)
                 setLayout()
             }
+            "PlaylistDetailsAdapter"->
+                initServiceAndPlaylist(PlaylistActivity.musicPlaylist.ref[PlaylistDetails.currentPlaylistPos].playlist, shuffle = false)
         }
         binding.playPauseBtnPA.setOnClickListener {
             if (isPlaying) pauseMusic()
@@ -174,7 +176,15 @@ class PlayerActivity : AppCompatActivity(),ServiceConnection, MediaPlayer.OnComp
     override fun onServiceDisconnected(p0: ComponentName?) {
         musicService = null
     }
-
+    private fun initServiceAndPlaylist(playlist: ArrayList<Music>, shuffle: Boolean, playNext: Boolean = false){
+        val intent = Intent(this, MusicService::class.java)
+        bindService(intent, this, BIND_AUTO_CREATE)
+        startService(intent)
+        musicListPA = ArrayList()
+        musicListPA.addAll(playlist)
+        if(shuffle) musicListPA.shuffle()
+        setLayout()
+    }
 
 
 
