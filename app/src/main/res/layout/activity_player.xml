@@ -6,24 +6,46 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     tools:context=".PlayerActivity"
     android:orientation="vertical"
+    android:background="@color/black_app"
     android:gravity="center">
 
     <!--    First Row-->
-
-    <!--    Current Song Image-->
-    <Button
-        android:id="@+id/button"
+    <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Button" />
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:layout_weight="1">
 
+        <!--    Back Button-->
+        <ImageButton
+            android:id="@+id/backBtnPA"
+            android:layout_width="50dp"
+            android:layout_height="50dp"
+            android:layout_marginStart="10dp"
+            android:background="?attr/selectableItemBackground"
+            android:contentDescription="@string/back_btn"
+            android:padding="10dp"
+            android:src="@drawable/back_icon"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:tint="@color/white_app" />
+
+        <!--        Favourite Button-->
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!--    Current Song Image-->
     <com.google.android.material.imageview.ShapeableImageView
         android:id="@+id/songImgPA"
         android:layout_width="250dp"
         android:layout_height="250dp"
         android:layout_margin="10dp"
+        android:padding="5dp"
         android:src="@drawable/nota_icon"
-        app:strokeWidth="5dp"/>
+        app:shapeAppearanceOverlay="@style/curved"
+        app:strokeColor="@color/brown_app"
+        app:strokeWidth="5dp" />
 
     <!--    Current Song Name-->
     <TextView
@@ -33,28 +55,29 @@
         android:layout_marginHorizontal="20dp"
         android:text="@string/song_name"
         android:textSize="18sp"
+        android:textColor="@color/white_app"
         android:gravity="center"
         android:layout_weight="1"
         android:textIsSelectable="true" />
 
     <!--    Floating Buttons for Previous, Pause & Next-->
-
     <LinearLayout
-        android:layout_width="wrap_content"
-        android:layout_height="5dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
         android:layout_margin="10dp"
-        android:layout_weight="1"
         android:gravity="center"
-        android:orientation="horizontal">
+        android:layout_weight="1">
 
         <!--        Previous Button-->
         <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
             android:id="@+id/previousBtnPA"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:backgroundTint="@android:color/white"
+            app:backgroundTint="@color/brown_app"
             app:icon="@drawable/previous_icon"
-            app:iconSize="20dp" />
+            app:iconSize="40dp"
+            app:iconTint="@color/white_app" />
 
         <!--        Play & Pause Button-->
         <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
@@ -62,10 +85,10 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="25dp"
-            android:backgroundTint="@android:color/black"
+            android:backgroundTint="@color/white_app"
             app:icon="@drawable/pause_icon"
-            app:iconSize="30dp"
-            app:iconTint="@color/white"
+            app:iconSize="50dp"
+            app:iconTint="@color/black_app"
             app:shapeAppearanceOverlay="@style/curved" />
 
         <!--        Next Button-->
@@ -73,9 +96,10 @@
             android:id="@+id/nextBtnPA"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:backgroundTint="@android:color/white"
+            app:backgroundTint="@color/brown_app"
             app:icon="@drawable/next_icon"
-            app:iconSize="40dp" />
+            app:iconSize="40dp"
+            app:iconTint="@color/white_app" />
 
     </LinearLayout>
 
@@ -84,14 +108,14 @@
         android:layout_width="match_parent"
         android:layout_height="25dp"
         android:orientation="horizontal"
-        android:layout_margin="0dp"
+        android:layout_margin="20dp"
         android:layout_weight="1">
 
         <TextView
             android:id="@+id/tvSeekBarStart"
             android:layout_width="wrap_content"
             android:layout_height="match_parent"
-
+            android:textColor="@color/white_app"
             android:textSize="15sp"
             android:text="@string/start_tv"
             android:gravity="center"/>
@@ -107,11 +131,13 @@
             android:id="@+id/tvSeekBarEnd"
             android:layout_width="wrap_content"
             android:layout_height="match_parent"
+            android:textColor="@color/white_app"
             android:textSize="15sp"
             android:text="@string/start_tv"
             android:gravity="center"/>
     </LinearLayout>
 
+    <!--    Last Row for Various Player Options-->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="40dp"
@@ -123,30 +149,33 @@
             android:id="@+id/repeatBtnPA"
             android:layout_width="0dp"
             android:layout_height="match_parent"
-            android:src="@drawable/repeat_icon"
+            android:layout_weight="1"
             android:background="?attr/selectableItemBackground"
             android:contentDescription="@string/repeat_btn"
-            android:layout_weight="1"
-            tools:ignore="NestedWeights"
-            app:tint="@color/black" />
+            android:src="@drawable/repeat_icon"
+            app:tint="@color/white_app"
+            tools:ignore="NestedWeights" />
         <ImageButton
             android:id="@+id/shuffleBtnPA"
             android:layout_width="0dp"
             android:layout_height="match_parent"
-            android:src="@drawable/shuffle_icon"
-            android:background="?attr/selectableItemBackground"
-            android:contentDescription="@string/shuffle_btn"
             android:layout_weight="1"
-            tools:ignore="NestedWeights"
-            app:tint="@color/black" />
-
-
-
-
+            android:background="?attr/selectableItemBackground"
+            android:contentDescription="@string/repeat_btn"
+            android:src="@drawable/shuffle_icon"
+            app:tint="@color/white_app"
+            tools:ignore="NestedWeights" />
+        <ImageButton
+            android:id="@+id/equalizerBtnPA"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:src="@drawable/equalizer_icon"
+            android:background="?attr/selectableItemBackground"
+            android:contentDescription="@string/equalizer_btn"
+            android:layout_weight="1"
+            app:tint="@color/white_app" />
 
 
     </LinearLayout>
-
-    <!--    Last Row for Various Player Options-->
 
 </LinearLayout>

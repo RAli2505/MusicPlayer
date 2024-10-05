@@ -4,6 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:background="@color/brown_app"
     tools:context=".NowPlaying">
 
     <com.google.android.material.imageview.ShapeableImageView
@@ -20,12 +21,12 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_alignParentEnd="true"
-        app:icon="@drawable/next_icon"
-        app:iconTint="@color/white"
-        android:backgroundTint="@color/black"
         android:layout_centerVertical="true"
+        android:layout_marginEnd="10dp"
+        android:backgroundTint="@color/black_app"
+        app:icon="@drawable/next_icon"
         app:iconSize="40dp"
-        android:layout_marginEnd="10dp"/>
+        app:iconTint="@color/white_app" />
 
     <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
         android:id="@+id/prevBtnNP"
@@ -34,34 +35,37 @@
         android:layout_alignParentEnd="true"
         android:layout_centerVertical="true"
         android:layout_marginEnd="130dp"
-        android:backgroundTint="@color/black"
+        android:backgroundTint="@color/black_app"
         app:icon="@drawable/previous_icon"
         app:iconSize="40dp"
-        app:iconTint="@color/white" />
+        app:iconTint="@color/white_app" />
 
     <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
         android:id="@+id/playPauseBtnNP"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        app:icon="@drawable/play_icon"
-        app:iconTint="@color/white"
-        android:backgroundTint="@color/black"
         android:layout_centerVertical="true"
-        app:iconSize="40dp"
+        android:layout_marginHorizontal="5dp"
         android:layout_toStartOf="@id/nextBtnNP"
-        android:layout_marginHorizontal="5dp"/>
+        android:backgroundTint="@color/black_app"
+        app:icon="@drawable/play_icon"
+        app:iconSize="40dp"
+        app:iconTint="@color/white" />
+
     <TextView
         android:id="@+id/songNameNP"
         android:layout_width="match_parent"
         android:layout_height="60dp"
-        android:text="@string/song_name"
-        android:textSize="18sp"
-        android:textStyle="bold"
-        android:gravity="center"
-        android:layout_toStartOf="@id/playPauseBtnNP"
+        android:layout_marginEnd="0dp"
+        android:layout_toStartOf="@+id/prevBtnNP"
         android:layout_toEndOf="@id/songImgNP"
         android:ellipsize="marquee"
+        android:gravity="center"
         android:marqueeRepeatLimit="marquee_forever"
-        android:singleLine="true"/>
+        android:singleLine="true"
+        android:text="@string/song_name"
+        android:textColor="@color/white_app"
+        android:textSize="18sp"
+        android:textStyle="bold" />
 
 </RelativeLayout>
