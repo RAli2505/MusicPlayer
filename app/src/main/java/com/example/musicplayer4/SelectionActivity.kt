@@ -10,6 +10,7 @@ class SelectionActivity : AppCompatActivity() {
     private lateinit var adapter: MusicAdapter
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        setTheme(MainActivity.currentTheme[MainActivity.themeIndex])
         binding = ActivitySelectionBinding.inflate(layoutInflater)
         setContentView(binding.root)
         binding.selectionRV.setItemViewCacheSize(30)

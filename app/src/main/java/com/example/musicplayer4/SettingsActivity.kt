@@ -20,7 +20,6 @@ class SettingsActivity : AppCompatActivity() {
         }
         binding.coolPinkTheme.setOnClickListener { saveTheme(0) }
         binding.coolBlueTheme.setOnClickListener { saveTheme(1) }
-        binding.versionName.text = setVersionDetails()
         binding.sortBtn.setOnClickListener {
             val menuList = arrayOf("Recently Added", "Song Title", "File Size")
             var currentSort = MainActivity.sortOrder
@@ -60,7 +59,5 @@ class SettingsActivity : AppCompatActivity() {
             setDialogBtnBackground(this, customDialog)
         }
     }
-    private fun setVersionDetails():String{
-        return "Version Name: ${BuildConfig.VERSION_NAME}"
-    }
+
 }

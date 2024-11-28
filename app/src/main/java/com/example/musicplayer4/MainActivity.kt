@@ -23,7 +23,7 @@ import com.google.android.material.navigation.NavigationView
 import com.google.gson.GsonBuilder
 import java.io.File
 
-class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelectedListener {
+class MainActivity : AppCompatActivity(){
     private lateinit var binding: ActivityMainBinding
     private lateinit var toggle: ActionBarDrawerToggle
     private lateinit var musicAdapter: MusicAdapter
@@ -57,14 +57,15 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         requestRuntimePermission()
+        val themeEditor = getSharedPreferences("THEMES", MODE_PRIVATE)
+        themeIndex = themeEditor.getInt("themeIndex", 0)
+        setTheme(currentThemeNav[themeIndex])
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        setSupportActionBar(binding.toolbar)
-        binding.toolbar.title = ""
-        binding.navView.setNavigationItemSelectedListener(this)
-        toggle = ActionBarDrawerToggle(this,binding.root, binding.toolbar,R.string.open, R.string.close)
+        toggle = ActionBarDrawerToggle(this, binding.root,R.string.open, R.string.close)
         binding.root.addDrawerListener(toggle)
         toggle.syncState()
+        supportActionBar?.setDisplayHomeAsUpEnabled(true)
         MusicListMA = getAllAudio()
         binding.musicRV.setHasFixedSize(true)
         binding.musicRV.setItemViewCacheSize(13)
@@ -77,6 +78,14 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         if(jsonStringPlaylist != null){
             val dataPlaylist: MusicPlaylist = GsonBuilder().create().fromJson(jsonStringPlaylist, MusicPlaylist::class.java)
             PlaylistActivity.musicPlaylist = dataPlaylist
+        }
+        binding.navView.setNavigationItemSelectedListener{
+            when(it.itemId)
+            {
+              R.id.ic_playlist -> startActivity(Intent(this@MainActivity, PlaylistActivity::class.java))
+              R.id.ic_settings -> startActivity(Intent(this@MainActivity, SettingsActivity::class.java))
+            }
+            true
         }
     }
     private fun requestRuntimePermission() :Boolean{
@@ -167,18 +176,10 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         editor.putString("MusicPlaylist", jsonStringPlaylist)
         editor.apply()
     }
-    override fun onNavigationItemSelected(item: MenuItem): Boolean {
-        when (item.itemId) {
-            R.id.ic_playlist -> startActivity(Intent(this@MainActivity, PlaylistActivity::class.java))
-        }
-        binding.drawerLayout.closeDrawer(GravityCompat.START)
-        return true
-    }
-    override fun onBackPressed() {
-        if (binding.drawerLayout.isDrawerOpen(GravityCompat.START)) {
-            binding.drawerLayout.closeDrawer(GravityCompat.START)
-        } else {
-            onBackPressedDispatcher.onBackPressed()
-        }
+
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        if(toggle.onOptionsItemSelected(item))
+            return true
+        return super.onOptionsItemSelected(item)
     }
 }

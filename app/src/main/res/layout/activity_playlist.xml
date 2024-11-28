@@ -14,6 +14,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
+        android:background="?attr/themeColor"
         android:layout_marginTop="2dp">
 
         <ImageButton
@@ -23,7 +24,7 @@
             android:src="@drawable/back_icon"
             android:contentDescription="@string/back_btn"
             android:backgroundTint="@android:color/transparent"
-            app:tint="@color/black"
+            app:tint="@color/white"
             android:padding="5dp"/>
 
         <TextView
@@ -32,7 +33,7 @@
             android:contentDescription="@string/playlist_btn"
             android:gravity="center"
             android:text="@string/playlist_btn"
-            android:textColor="@color/black"
+            android:textColor="@color/white"
             android:textSize="25sp"
             android:textStyle="bold" />
     </LinearLayout>
@@ -56,13 +57,15 @@
         android:backgroundTint="@color/white"
         app:icon="@drawable/add_icon"
         app:iconSize="35dp"
+        app:iconTint="?attr/themeColor"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.9"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintVertical_bias="0.9"
-        app:strokeWidth="2dp" />
+        app:strokeWidth="2dp"
+        app:strokeColor="?attr/themeColor"/>
 
     <TextView
         android:id="@+id/instructionPA"
@@ -76,6 +79,7 @@
         android:textSize="20sp"
         android:padding="16dp"
         android:gravity="center"
+        android:textColor="?attr/dialogBtnBackground"
         />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -16,7 +16,7 @@
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:theme="@style/Theme.Musicplayer4"
+        android:theme="@style/splash_screen"
         tools:targetApi="31" >
         <activity
             android:name=".SettingsActivity"
@@ -61,7 +61,7 @@
             android:exported="true"
             android:launchMode="singleTask"
             android:screenOrientation="sensorPortrait"
-            android:theme="@style/Base.Theme.Musicplayer4"
+            android:theme="@style/splash_screen"
             tools:ignore="DiscouragedApi,LockedOrientationActivity" >
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
