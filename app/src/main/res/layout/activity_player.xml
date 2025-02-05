@@ -6,7 +6,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     tools:context=".PlayerActivity"
     android:orientation="vertical"
-    android:background="@color/black_app"
+    android:background="?attr/themeColor"
     android:gravity="center">
 
     <!--    First Row-->
@@ -30,7 +30,7 @@
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            app:tint="@color/white_app" />
+            app:tint="?attr/colorPrimary" />
 
         <!--        Favourite Button-->
     </androidx.constraintlayout.widget.ConstraintLayout>
@@ -44,7 +44,7 @@
         android:padding="5dp"
         android:src="@drawable/nota_icon"
         app:shapeAppearanceOverlay="@style/curved"
-        app:strokeColor="@color/brown_app"
+        app:strokeColor="?attr/colorPrimaryVariant"
         app:strokeWidth="5dp" />
 
     <!--    Current Song Name-->
@@ -55,7 +55,7 @@
         android:layout_marginHorizontal="20dp"
         android:text="@string/song_name"
         android:textSize="18sp"
-        android:textColor="@color/white_app"
+        android:textColor="?attr/colorPrimary"
         android:gravity="center"
         android:layout_weight="1"
         android:textIsSelectable="true" />
@@ -74,10 +74,10 @@
             android:id="@+id/previousBtnPA"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            app:backgroundTint="@color/brown_app"
+            app:backgroundTint="?attr/colorPrimaryVariant"
             app:icon="@drawable/previous_icon"
             app:iconSize="40dp"
-            app:iconTint="@color/white_app" />
+            app:iconTint="?attr/colorPrimary" />
 
         <!--        Play & Pause Button-->
         <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
@@ -85,10 +85,10 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="25dp"
-            android:backgroundTint="@color/white_app"
+            android:backgroundTint="?attr/colorPrimaryVariant"
             app:icon="@drawable/pause_icon"
             app:iconSize="50dp"
-            app:iconTint="@color/black_app"
+            app:iconTint="?attr/colorPrimary"
             app:shapeAppearanceOverlay="@style/curved" />
 
         <!--        Next Button-->
@@ -96,10 +96,10 @@
             android:id="@+id/nextBtnPA"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            app:backgroundTint="@color/brown_app"
+            app:backgroundTint="?attr/colorPrimaryVariant"
             app:icon="@drawable/next_icon"
             app:iconSize="40dp"
-            app:iconTint="@color/white_app" />
+            app:iconTint="?attr/colorPrimary" />
 
     </LinearLayout>
 
@@ -115,7 +115,7 @@
             android:id="@+id/tvSeekBarStart"
             android:layout_width="wrap_content"
             android:layout_height="match_parent"
-            android:textColor="@color/white_app"
+            android:textColor="?attr/colorPrimary"
             android:textSize="15sp"
             android:text="@string/start_tv"
             android:gravity="center"/>
@@ -131,7 +131,7 @@
             android:id="@+id/tvSeekBarEnd"
             android:layout_width="wrap_content"
             android:layout_height="match_parent"
-            android:textColor="@color/white_app"
+            android:textColor="?attr/colorPrimary"
             android:textSize="15sp"
             android:text="@string/start_tv"
             android:gravity="center"/>

@@ -3,7 +3,6 @@ package com.example.musicplayer4
 import android.content.Context
 import android.graphics.Color
 import android.media.MediaMetadataRetriever
-import android.media.MediaPlayer
 import androidx.appcompat.app.AlertDialog
 import com.google.android.material.color.MaterialColors
 import java.io.File
@@ -18,7 +17,13 @@ data class Music(
     val artist: String,
     val duration: Long = 0,
     val path: String,
-    val artUri: String)
+    val artUri: String){
+    companion object {
+        const val TYPE_HEADER = 0
+        const val TYPE_ITEM = 1
+    }
+}
+
 class Playlist {
     lateinit var name: String
     lateinit var playlist: ArrayList<Music>

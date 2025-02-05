@@ -28,8 +28,8 @@ class PlayerActivity : AppCompatActivity(),ServiceConnection, MediaPlayer.OnComp
         lateinit var binding: ActivityPlayerBinding
         var nowPlayingId: String = ""
     }
-    private lateinit var runnable: Runnable
     override fun onCreate(savedInstanceState: Bundle?) {
+        setTheme(MainActivity.currentTheme[MainActivity.colorIndex])
         super.onCreate(savedInstanceState)
         binding = ActivityPlayerBinding.inflate(layoutInflater)
         setContentView(binding.root)
@@ -53,7 +53,7 @@ class PlayerActivity : AppCompatActivity(),ServiceConnection, MediaPlayer.OnComp
                 setLayout()
             }
             "PlaylistDetailsAdapter"->
-                initServiceAndPlaylist(PlaylistActivity.musicPlaylist.ref[PlaylistDetails.currentPlaylistPos].playlist, shuffle = false)
+                initServiceAndPlaylist(PlaylistActivity.songPlaylist.ref[PlaylistDetails.currentPlaylistPos].playlist, shuffle = false)
         }
         binding.playPauseBtnPA.setOnClickListener {
             if (isPlaying) pauseMusic()

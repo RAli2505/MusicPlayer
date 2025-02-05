@@ -10,11 +10,11 @@ class SettingsActivity : AppCompatActivity() {
     lateinit var binding: ActivitySettingsBinding
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setTheme(MainActivity.currentThemeNav[MainActivity.themeIndex])
+        setTheme(MainActivity.currentColorNav[MainActivity.colorIndex])
         binding = ActivitySettingsBinding.inflate(layoutInflater)
         setContentView(binding.root)
         supportActionBar?.title = "Settings"
-        when(MainActivity.themeIndex){
+        when(MainActivity.colorIndex){
             0 -> binding.coolPinkTheme.setBackgroundColor(Color.YELLOW)
             1 -> binding.coolBlueTheme.setBackgroundColor(Color.YELLOW)
         }
@@ -40,7 +40,7 @@ class SettingsActivity : AppCompatActivity() {
         }
     }
     private fun saveTheme(index: Int){
-        if(MainActivity.themeIndex != index){
+        if(MainActivity.colorIndex != index){
             val editor = getSharedPreferences("THEMES", MODE_PRIVATE).edit()
             editor.putInt("themeIndex", index)
             editor.apply()

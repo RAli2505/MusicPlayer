@@ -2,48 +2,38 @@ package com.example.musicplayer4
 
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.content.res.Configuration
 import android.net.Uri
 import android.os.Build
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.provider.MediaStore
-import android.util.Log
-import android.view.Menu
 import android.view.MenuItem
-import android.widget.LinearLayout
 import android.widget.Toast
 import androidx.appcompat.app.ActionBarDrawerToggle
-import androidx.appcompat.widget.SearchView
 import androidx.core.app.ActivityCompat
-import androidx.core.view.GravityCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.musicplayer4.databinding.ActivityMainBinding
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
-import com.google.android.material.navigation.NavigationView
 import com.google.gson.GsonBuilder
 import java.io.File
 
 class MainActivity : AppCompatActivity(){
     private lateinit var binding: ActivityMainBinding
     private lateinit var toggle: ActionBarDrawerToggle
-    private lateinit var musicAdapter: MusicAdapter
+    private lateinit var songAdapter: SongAdapter
 
     companion object{
         lateinit var MusicListMA : ArrayList<Music>
         val sortingList = arrayOf(
             MediaStore.Audio.Media.DATE_ADDED + " DESC", MediaStore.Audio.Media.TITLE,
             MediaStore.Audio.Media.SIZE + " DESC")
-        var themeIndex: Int = 0
+        var colorIndex: Int = 0
         val currentTheme = arrayOf(
             R.style.coolPink,
-            R.style.coolBlue,
-            R.style.coolPurple,
-            R.style.coolGreen,
-            R.style.coolBlack
+            R.style.coolBlue
         )
-        val currentThemeNav = arrayOf(
-            R.style.coolPinkNav, R.style.coolBlueNav, R.style.coolPurpleNav, R.style.coolGreenNav,
-            R.style.coolBlackNav
+        val currentColorNav = arrayOf(
+            R.style.coolPinkNav, R.style.coolBlueNav
         )
         val currentGradient = arrayOf(
             R.drawable.gradient_pink,
@@ -58,26 +48,29 @@ class MainActivity : AppCompatActivity(){
         super.onCreate(savedInstanceState)
         requestRuntimePermission()
         val themeEditor = getSharedPreferences("THEMES", MODE_PRIVATE)
-        themeIndex = themeEditor.getInt("themeIndex", 0)
-        setTheme(currentThemeNav[themeIndex])
+        colorIndex = themeEditor.getInt("themeIndex", 0)
+        setTheme(currentColorNav[colorIndex])
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
         toggle = ActionBarDrawerToggle(this, binding.root,R.string.open, R.string.close)
         binding.root.addDrawerListener(toggle)
         toggle.syncState()
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
+        //checking for dark theme
+        if(colorIndex== 4 &&  resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_NO)
+            Toast.makeText(this, "Black Theme Works Best in Dark Mode!!", Toast.LENGTH_LONG).show()
         MusicListMA = getAllAudio()
         binding.musicRV.setHasFixedSize(true)
         binding.musicRV.setItemViewCacheSize(13)
         binding.musicRV.layoutManager = LinearLayoutManager(this@MainActivity)
-        musicAdapter = MusicAdapter(this@MainActivity, MusicListMA)
-        binding.musicRV.adapter = musicAdapter
-        PlaylistActivity.musicPlaylist = MusicPlaylist()
+        songAdapter = SongAdapter(this@MainActivity, MusicListMA)
+        binding.musicRV.adapter = songAdapter
+        PlaylistActivity.songPlaylist = MusicPlaylist()
         val editor = getSharedPreferences("FAVOURITES", MODE_PRIVATE)
         val jsonStringPlaylist = editor.getString("MusicPlaylist", null)
         if(jsonStringPlaylist != null){
             val dataPlaylist: MusicPlaylist = GsonBuilder().create().fromJson(jsonStringPlaylist, MusicPlaylist::class.java)
-            PlaylistActivity.musicPlaylist = dataPlaylist
+            PlaylistActivity.songPlaylist = dataPlaylist
         }
         binding.navView.setNavigationItemSelectedListener{
             when(it.itemId)
@@ -112,7 +105,7 @@ class MainActivity : AppCompatActivity(){
                 Toast.makeText(this, "Permission Granted", Toast.LENGTH_SHORT).show()
 
             }
-//            else ActivityCompat.requestPermissions(this, arrayOf(android.Manifest.permission.WRITE_EXTERNAL_STORAGE), 13)
+            else ActivityCompat.requestPermissions(this, arrayOf(android.Manifest.permission.WRITE_EXTERNAL_STORAGE), 13)
         }
     }
     private fun getAllAudio(): ArrayList<Music> {
@@ -172,7 +165,7 @@ class MainActivity : AppCompatActivity(){
         super.onResume()
         //for storing favourites data using shared preferences
         val editor = getSharedPreferences("FAVOURITES", MODE_PRIVATE).edit()
-        val jsonStringPlaylist = GsonBuilder().create().toJson(PlaylistActivity.musicPlaylist)
+        val jsonStringPlaylist = GsonBuilder().create().toJson(PlaylistActivity.songPlaylist)
         editor.putString("MusicPlaylist", jsonStringPlaylist)
         editor.apply()
     }

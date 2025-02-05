@@ -10,9 +10,9 @@ import com.bumptech.glide.Glide
 import com.bumptech.glide.request.RequestOptions
 import com.example.musicplayer4.databinding.MusicViewBinding
 
-class MusicAdapter(private val context: Context, private var musicList: ArrayList<Music>,private val playlistDetails: Boolean = false,
-                   private val selectionActivity: Boolean = false)
-    : RecyclerView.Adapter<MusicAdapter.MyHolder>() {
+class SongAdapter(private val context: Context, private var musicList: ArrayList<Music>, private val playlistDetails: Boolean = false,
+                  private val selectionActivity: Boolean = false)
+    : RecyclerView.Adapter<SongAdapter.MyHolder>() {
 
     class MyHolder(binding: MusicViewBinding) : RecyclerView.ViewHolder(binding.root) {
         val title = binding.songNameMV
@@ -76,7 +76,7 @@ class MusicAdapter(private val context: Context, private var musicList: ArrayLis
 
     fun refreshPlaylist(){
         musicList = ArrayList()
-        musicList = PlaylistActivity.musicPlaylist.ref[PlaylistDetails.currentPlaylistPos].playlist
+        musicList = PlaylistActivity.songPlaylist.ref[PlaylistDetails.currentPlaylistPos].playlist
         notifyDataSetChanged()
     }
     private fun sendIntent(ref: String, pos: Int){
@@ -86,13 +86,13 @@ class MusicAdapter(private val context: Context, private var musicList: ArrayLis
             ContextCompat.startActivity(context, intent, null)
     }
     private fun addSong(song: Music): Boolean{
-        PlaylistActivity.musicPlaylist.ref[PlaylistDetails.currentPlaylistPos].playlist.forEachIndexed { index, music ->
+        PlaylistActivity.songPlaylist.ref[PlaylistDetails.currentPlaylistPos].playlist.forEachIndexed { index, music ->
             if(song.id == music.id){
-                PlaylistActivity.musicPlaylist.ref[PlaylistDetails.currentPlaylistPos].playlist.removeAt(index)
+                PlaylistActivity.songPlaylist.ref[PlaylistDetails.currentPlaylistPos].playlist.removeAt(index)
                 return false
             }
         }
-        PlaylistActivity.musicPlaylist.ref[PlaylistDetails.currentPlaylistPos].playlist.add(song)
+        PlaylistActivity.songPlaylist.ref[PlaylistDetails.currentPlaylistPos].playlist.add(song)
         return true
     }
 }

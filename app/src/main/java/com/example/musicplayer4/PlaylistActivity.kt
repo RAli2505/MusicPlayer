@@ -18,22 +18,22 @@ class PlaylistActivity : AppCompatActivity() {
     private lateinit var adapter: PlaylistViewAdapter
 
     companion object{
-        var musicPlaylist: MusicPlaylist = MusicPlaylist()
+        var songPlaylist: MusicPlaylist = MusicPlaylist()
     }
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setTheme(MainActivity.currentTheme[MainActivity.themeIndex])
+        setTheme(MainActivity.currentTheme[MainActivity.colorIndex])
         binding = ActivityPlaylistBinding.inflate(layoutInflater)
         setContentView(binding.root)
         binding.playlistRV.setHasFixedSize(true)
         binding.playlistRV.setItemViewCacheSize(13)
         binding.playlistRV.layoutManager = GridLayoutManager(this@PlaylistActivity, 2)
-        adapter = PlaylistViewAdapter(this, playlistList = musicPlaylist.ref)
+        adapter = PlaylistViewAdapter(this, playlistList = songPlaylist.ref)
         binding.playlistRV.adapter = adapter
         binding.backBtnPLA.setOnClickListener { finish() }
         binding.addPlaylistBtn.setOnClickListener { customAlertDialog() }
 
-        if(musicPlaylist.ref.isNotEmpty()) binding.instructionPA.visibility = View.GONE
+        if(songPlaylist.ref.isNotEmpty()) binding.instructionPA.visibility = View.GONE
     }
     private fun customAlertDialog(){
         val customDialog = LayoutInflater.from(this@PlaylistActivity).inflate(R.layout.add_playlist_dialog, binding.root, false)
@@ -56,7 +56,7 @@ class PlaylistActivity : AppCompatActivity() {
     }
     private fun addPlaylist(name: String, createdBy: String){
         var playlistExists = false
-        for(i in musicPlaylist.ref) {
+        for(i in songPlaylist.ref) {
             if (name == i.name){
                 playlistExists = true
                 break
@@ -71,7 +71,7 @@ class PlaylistActivity : AppCompatActivity() {
             val calendar = Calendar.getInstance().time
             val sdf = SimpleDateFormat("dd MMM yyyy", Locale.ENGLISH)
             tempPlaylist.createdOn = sdf.format(calendar)
-            musicPlaylist.ref.add(tempPlaylist)
+            songPlaylist.ref.add(tempPlaylist)
             adapter.refreshPlaylist()
         }
     }

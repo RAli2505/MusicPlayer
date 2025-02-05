@@ -4,7 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="65dp"
     android:layout_marginBottom="5dp"
-    android:backgroundTint="@color/brown_app"
+    app:cardBackgroundColor="?attr/colorPrimaryVariant"
     app:cardCornerRadius="15dp">
 
     <com.google.android.material.imageview.ShapeableImageView
@@ -27,7 +27,7 @@
         android:gravity="center_vertical"
         android:singleLine="true"
         android:text="@string/song_name"
-        android:textColor="@color/white_app" />
+        android:textColor="?attr/colorOnPrimary" />
 
     <TextView
         android:id="@+id/songAlbumMV"
@@ -41,7 +41,7 @@
         android:gravity="center_vertical"
         android:singleLine="true"
         android:text="@string/song_name"
-        android:textColor="@color/white_app" />
+        android:textColor="?attr/colorOnPrimary" />
 
     <TextView
         android:id="@+id/songDuration"
@@ -52,6 +52,12 @@
         android:layout_marginHorizontal="5dp"
         android:gravity="center"
         android:text="@string/start_tv"
-        android:textColor="@color/white_app" />
+        android:textColor="?attr/colorOnPrimary" />
+
+    <ImageView
+        android:id="@+id/imageView2"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:srcCompat="@drawable/more_horizontal" />
 
 </com.google.android.material.card.MaterialCardView>

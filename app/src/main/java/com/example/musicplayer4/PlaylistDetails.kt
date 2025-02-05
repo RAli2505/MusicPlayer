@@ -12,24 +12,24 @@ import com.google.gson.GsonBuilder
 
 class PlaylistDetails : AppCompatActivity() {
     private lateinit var binding: ActivityPlaylistDetailsBinding
-    private lateinit var adapter: MusicAdapter
+    private lateinit var adapter: SongAdapter
 
     companion object{
         var currentPlaylistPos: Int = -1
     }
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setTheme(MainActivity.currentTheme[MainActivity.themeIndex])
+        setTheme(MainActivity.currentTheme[MainActivity.colorIndex])
         binding = ActivityPlaylistDetailsBinding.inflate(layoutInflater)
         setContentView(binding.root)
         currentPlaylistPos = intent.extras?.get("index") as Int
-        try{PlaylistActivity.musicPlaylist.ref[currentPlaylistPos].playlist =
-            checkPlaylist(playlist = PlaylistActivity.musicPlaylist.ref[currentPlaylistPos].playlist)}
+        try{PlaylistActivity.songPlaylist.ref[currentPlaylistPos].playlist =
+            checkPlaylist(playlist = PlaylistActivity.songPlaylist.ref[currentPlaylistPos].playlist)}
         catch(e: Exception){}
         binding.playlistDetailsRV.setItemViewCacheSize(10)
         binding.playlistDetailsRV.setHasFixedSize(true)
         binding.playlistDetailsRV.layoutManager = LinearLayoutManager(this)
-        adapter = MusicAdapter(this, PlaylistActivity.musicPlaylist.ref[currentPlaylistPos].playlist, playlistDetails = true)
+        adapter = SongAdapter(this, PlaylistActivity.songPlaylist.ref[currentPlaylistPos].playlist, playlistDetails = true)
         binding.playlistDetailsRV.adapter = adapter
         binding.backBtnPD.setOnClickListener { finish() }
         binding.addBtnPD.setOnClickListener {
@@ -40,7 +40,7 @@ class PlaylistDetails : AppCompatActivity() {
             builder.setTitle("Remove")
                 .setMessage("Do you want to remove all songs from playlist?")
                 .setPositiveButton("Yes"){ dialog, _ ->
-                    PlaylistActivity.musicPlaylist.ref[currentPlaylistPos].playlist.clear()
+                    PlaylistActivity.songPlaylist.ref[currentPlaylistPos].playlist.clear()
                     adapter.refreshPlaylist()
                     dialog.dismiss()
                 }
@@ -54,21 +54,21 @@ class PlaylistDetails : AppCompatActivity() {
     }
     override fun onResume() {
         super.onResume()
-        binding.playlistNamePD.text = PlaylistActivity.musicPlaylist.ref[currentPlaylistPos].name
+        binding.playlistNamePD.text = PlaylistActivity.songPlaylist.ref[currentPlaylistPos].name
         binding.moreInfoPD.text = "Total ${adapter.itemCount} Songs.\n\n" +
-                "Created On:\n${PlaylistActivity.musicPlaylist.ref[currentPlaylistPos].createdOn}\n\n" +
-                "  -- ${PlaylistActivity.musicPlaylist.ref[currentPlaylistPos].createdBy}"
+                "Created On:\n${PlaylistActivity.songPlaylist.ref[currentPlaylistPos].createdOn}\n\n" +
+                "  -- ${PlaylistActivity.songPlaylist.ref[currentPlaylistPos].createdBy}"
         if(adapter.itemCount > 0)
         {
             Glide.with(this)
-                .load(PlaylistActivity.musicPlaylist.ref[currentPlaylistPos].playlist[0].artUri)
+                .load(PlaylistActivity.songPlaylist.ref[currentPlaylistPos].playlist[0].artUri)
                 .apply(RequestOptions().placeholder(R.drawable.nota_icon).centerCrop())
                 .into(binding.playlistImgPD)
         }
         adapter.notifyDataSetChanged()
         //for storing favourites data using shared preferences
         val editor = getSharedPreferences("FAVOURITES", MODE_PRIVATE).edit()
-        val jsonStringPlaylist = GsonBuilder().create().toJson(PlaylistActivity.musicPlaylist)
+        val jsonStringPlaylist = GsonBuilder().create().toJson(PlaylistActivity.songPlaylist)
         editor.putString("MusicPlaylist", jsonStringPlaylist)
         editor.apply()
     }

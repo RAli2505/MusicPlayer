@@ -32,7 +32,7 @@ class PlaylistViewAdapter(private val context: Context, private var playlistList
             builder.setTitle(playlistList[position].name)
                 .setMessage("Do you want to delete playlist?")
                 .setPositiveButton("Yes"){ dialog, _ ->
-                    PlaylistActivity.musicPlaylist.ref.removeAt(position)
+                    PlaylistActivity.songPlaylist.ref.removeAt(position)
                     refreshPlaylist()
                     dialog.dismiss()
                 }
@@ -48,9 +48,9 @@ class PlaylistViewAdapter(private val context: Context, private var playlistList
             intent.putExtra("index", position)
             ContextCompat.startActivity(context, intent, null)
         }
-        if(PlaylistActivity.musicPlaylist.ref[position].playlist.size > 0){
+        if(PlaylistActivity.songPlaylist.ref[position].playlist.size > 0){
             Glide.with(context)
-                .load(PlaylistActivity.musicPlaylist.ref[position].playlist[0].artUri)
+                .load(PlaylistActivity.songPlaylist.ref[position].playlist[0].artUri)
                 .apply(RequestOptions().placeholder(R.drawable.nota_icon).centerCrop())
                 .into(holder.image)
         }
@@ -61,7 +61,7 @@ class PlaylistViewAdapter(private val context: Context, private var playlistList
     }
     fun refreshPlaylist(){
         playlistList = ArrayList()
-        playlistList.addAll(PlaylistActivity.musicPlaylist.ref)
+        playlistList.addAll(PlaylistActivity.songPlaylist.ref)
         notifyDataSetChanged()
     }
 }
