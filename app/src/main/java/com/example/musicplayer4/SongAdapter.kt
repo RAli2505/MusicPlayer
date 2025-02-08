@@ -3,72 +3,107 @@ package com.example.musicplayer4
 import android.content.Context
 import android.content.Intent
 import android.view.LayoutInflater
+import android.view.View
 import android.view.ViewGroup
+import android.widget.ImageView
+import android.widget.TextView
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.bumptech.glide.request.RequestOptions
+import com.example.musicplayer4.databinding.HeaderViewBinding
 import com.example.musicplayer4.databinding.MusicViewBinding
 
-class SongAdapter(private val context: Context, private var musicList: ArrayList<Music>, private val playlistDetails: Boolean = false,
-                  private val selectionActivity: Boolean = false)
-    : RecyclerView.Adapter<SongAdapter.MyHolder>() {
+class SongAdapter(
+    private val context: Context,
+    private var musicList: ArrayList<ListItem>, // Используем List<ListItem> вместо ArrayList<Music>
+    private val playlistDetails: Boolean = false,
+    private val selectionActivity: Boolean = false
+) : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
 
-    class MyHolder(binding: MusicViewBinding) : RecyclerView.ViewHolder(binding.root) {
-        val title = binding.songNameMV
-        val album = binding.songAlbumMV
-        val image = binding.imageMV
-        val duration = binding.songDuration
-        val root = binding.root
+    companion object {
+        private const val TYPE_HEADER = 0
+        private const val TYPE_SONG = 1
     }
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): MyHolder {
-        return MyHolder(MusicViewBinding.inflate(LayoutInflater.from(context), parent, false))
+    // ViewHolder для заголовка
+    class HeaderHolder(binding: HeaderViewBinding) : RecyclerView.ViewHolder(binding.root) {
+        val title: TextView = binding.headerText
     }
 
-    override fun onBindViewHolder(holder: MyHolder, position: Int) {
-        holder.title.text = musicList[position].title
-        holder.album.text = musicList[position].album
-        holder.duration.text = formatDuration(musicList[position].duration)
-        Glide.with(context)
-            .load(musicList[position].artUri)
-            .apply(RequestOptions().placeholder(R.drawable.nota_icon).centerCrop())
-            .into(holder.image)
-        when {
-            playlistDetails -> {
-                holder.root.setOnClickListener {
-                    sendIntent(ref = "PlaylistDetailsAdapter", pos = position)
-                }
-            }
+    // ViewHolder для песни
+    class SongHolder(binding: MusicViewBinding) : RecyclerView.ViewHolder(binding.root) {
+        val title: TextView = binding.songNameMV
+        val album: TextView = binding.songAlbumMV
+        val image: ImageView = binding.imageMV
+        val duration: TextView = binding.songDuration
+        val root: View = binding.root
+    }
 
-            selectionActivity -> {
-                holder.root.setOnClickListener {
-                    if (addSong(musicList[position]))
-                        holder.root.setBackgroundColor(
-                            ContextCompat.getColor(
-                                context,
-                                R.color.black
-                            )
-                        )
-                    else
-                        holder.root.setBackgroundColor(
-                            ContextCompat.getColor(
-                                context,
-                                R.color.white
-                            )
-                        )
-
-                }
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
+        return when (viewType) {
+            TYPE_HEADER -> {
+                val binding = HeaderViewBinding.inflate(LayoutInflater.from(context), parent, false)
+                HeaderHolder(binding)
             }
-            else ->{
-                holder.root.setOnClickListener {
-                    when{
-                        musicList[position].id == PlayerActivity.nowPlayingId ->
-                            sendIntent(ref = "NowPlaying", pos = PlayerActivity.songPosition)
-                        else->sendIntent(ref="MusicAdapter", pos = position) } }
+            else -> {
+                val binding = MusicViewBinding.inflate(LayoutInflater.from(context), parent, false)
+                SongHolder(binding)
             }
         }
     }
+
+    override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
+        when (holder) {
+            is HeaderHolder -> {
+                val header = musicList[position] as ListItem.Header
+                holder.title.text = header.letter.toString()
+            }
+            is SongHolder -> {
+                val song = (musicList[position] as ListItem.Song).music
+                holder.title.text = song.title
+                holder.album.text = song.album
+                holder.duration.text = formatDuration(song.duration)
+                Glide.with(context)
+                    .load(song.artUri)
+                    .apply(RequestOptions().placeholder(R.drawable.nota_icon).centerCrop())
+                    .into(holder.image)
+
+                when {
+                    playlistDetails -> {
+                        holder.root.setOnClickListener {
+                            sendIntent(ref = "PlaylistDetailsAdapter", pos = position)
+                        }
+                    }
+                    selectionActivity -> {
+                        holder.root.setOnClickListener {
+                            if (addSong(song))
+                                holder.root.setBackgroundColor(ContextCompat.getColor(context, R.color.black))
+                            else
+                                holder.root.setBackgroundColor(ContextCompat.getColor(context, R.color.white))
+                        }
+                    }
+                    else -> {
+                        holder.root.setOnClickListener {
+                            when {
+                                song.id == PlayerActivity.nowPlayingId ->
+                                    sendIntent(ref = "NowPlaying", pos = PlayerActivity.songPosition)
+                                else -> sendIntent(ref = "MusicAdapter", pos = position)
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    override fun getItemViewType(position: Int): Int {
+        return when (musicList[position]) {
+            is ListItem.Header -> TYPE_HEADER
+            is ListItem.Song -> TYPE_SONG
+        }
+    }
+
 
     override fun getItemCount(): Int {
         return musicList.size
@@ -76,7 +111,10 @@ class SongAdapter(private val context: Context, private var musicList: ArrayList
 
     fun refreshPlaylist(){
         musicList = ArrayList()
+        // Преобразуем список Music в ListItem.Song и создаём новый ArrayList
         musicList = PlaylistActivity.songPlaylist.ref[PlaylistDetails.currentPlaylistPos].playlist
+            .map { ListItem.Song(it) } // Преобразуем Music -> ListItem.Song
+            .toCollection(ArrayList()) // Преобразуем в ArrayList<ListItem>
         notifyDataSetChanged()
     }
     private fun sendIntent(ref: String, pos: Int){

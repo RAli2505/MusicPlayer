@@ -29,7 +29,9 @@ class PlaylistDetails : AppCompatActivity() {
         binding.playlistDetailsRV.setItemViewCacheSize(10)
         binding.playlistDetailsRV.setHasFixedSize(true)
         binding.playlistDetailsRV.layoutManager = LinearLayoutManager(this)
-        adapter = SongAdapter(this, PlaylistActivity.songPlaylist.ref[currentPlaylistPos].playlist, playlistDetails = true)
+        adapter = SongAdapter(this, PlaylistActivity.songPlaylist.ref[currentPlaylistPos].playlist
+            .map { ListItem.Song(it) } // Преобразуем Music -> ListItem.Song
+            .toCollection(ArrayList()), playlistDetails = true)
         binding.playlistDetailsRV.adapter = adapter
         binding.backBtnPD.setOnClickListener { finish() }
         binding.addBtnPD.setOnClickListener {

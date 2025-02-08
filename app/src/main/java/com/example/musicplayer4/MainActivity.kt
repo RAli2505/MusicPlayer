@@ -60,10 +60,37 @@ class MainActivity : AppCompatActivity(){
         if(colorIndex== 4 &&  resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_NO)
             Toast.makeText(this, "Black Theme Works Best in Dark Mode!!", Toast.LENGTH_LONG).show()
         MusicListMA = getAllAudio()
+        // Настройка RecyclerView
         binding.musicRV.setHasFixedSize(true)
         binding.musicRV.setItemViewCacheSize(13)
         binding.musicRV.layoutManager = LinearLayoutManager(this@MainActivity)
-        songAdapter = SongAdapter(this@MainActivity, MusicListMA)
+
+// Создаем список ListItem для адаптера
+        val listItems = mutableListOf<ListItem>()
+
+// Группируем элементы по первой букве
+        val groupedItems = MusicListMA.groupBy { it.title[0].uppercaseChar() }
+
+// Список всех букв алфавита
+        val alphabet = ('A'..'Z').toList()
+
+// Создаем список ListItem с заголовками и элементами
+        for (letter in alphabet) {
+            val itemsForLetter = groupedItems[letter]
+            if (!itemsForLetter.isNullOrEmpty()) {
+                // Добавляем заголовок (букву)
+                listItems.add(ListItem.Header(letter)) // Используем ListItem.Header вместо ListItem
+
+// Добавляем элементы под этой буквой
+                itemsForLetter.forEach { song ->
+                    listItems.add(ListItem.Song(song)) // Используем ListItem.Song вместо ListItem
+                }
+
+            }
+        }
+
+// Устанавливаем адаптер
+        songAdapter = SongAdapter(this@MainActivity,ArrayList(listItems))
         binding.musicRV.adapter = songAdapter
         PlaylistActivity.songPlaylist = MusicPlaylist()
         val editor = getSharedPreferences("FAVOURITES", MODE_PRIVATE)
