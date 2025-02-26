@@ -182,8 +182,8 @@ class MainActivity : AppCompatActivity(){
                 replaceFragment(AlphabitFragment())
                 true
             }
-            R.id.menu_playlist -> {
-                replaceFragment(PlaylistFragment())
+            R.id.menu_date -> {
+                replaceFragment(DateFragment())
                 true
             }
             else -> super.onOptionsItemSelected(item)
