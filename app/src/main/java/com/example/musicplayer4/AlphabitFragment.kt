@@ -32,7 +32,7 @@ class AlphabitFragment : Fragment() {
         for (letter in alphabet) {
             val itemsForLetter = groupedItems[letter]
             if (!itemsForLetter.isNullOrEmpty()) {
-                listItems.add(ListItem.Header(letter))
+                listItems.add(ListItem.Header(letter.toString()))
                 itemsForLetter.forEach { song ->
                     listItems.add(ListItem.Song(song))
                 }

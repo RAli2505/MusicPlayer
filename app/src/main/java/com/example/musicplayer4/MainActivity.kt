@@ -142,7 +142,8 @@ class MainActivity : AppCompatActivity(){
                     val albumIdC = cursor.getLong(cursor.getColumnIndexOrThrow(MediaStore.Audio.Media.ALBUM_ID)).toString()
                     val uri = Uri.parse("content://media/external/audio/albumart")
                     val artUriC = Uri.withAppendedPath(uri, albumIdC).toString()
-
+                    // Получаем дату добавления
+                    val dateAddedC = cursor.getLong(cursor.getColumnIndexOrThrow(MediaStore.Audio.Media.DATE_ADDED))
                     // Only add the music file if the duration is greater than 0
                     if (durationC > 0) {
                         val music = Music(
@@ -152,7 +153,8 @@ class MainActivity : AppCompatActivity(){
                             artist = artistC,
                             path = pathC,
                             duration = durationC,
-                            artUri = artUriC
+                            artUri = artUriC,
+                            dateAdded = dateAddedC
                         )
 
                         if (File(music.path).exists()) tempList.add(music)

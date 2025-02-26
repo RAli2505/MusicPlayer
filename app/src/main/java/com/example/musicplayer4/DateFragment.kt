@@ -1,5 +1,6 @@
 package com.example.musicplayer4
 
+import android.annotation.SuppressLint
 import android.os.Bundle
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
@@ -14,16 +15,16 @@ import java.util.Locale
 
 
 class DateFragment : Fragment() {
-    class AlphabitFragment : Fragment() {
         private lateinit var adapter: SongAdapter
         private lateinit var recyclerView: RecyclerView
 
+        @SuppressLint("MissingInflatedId")
         override fun onCreateView(
             inflater: LayoutInflater, container: ViewGroup?,
             savedInstanceState: Bundle?
         ): View? {
-            val view = inflater.inflate(R.layout.fragment_alphabit, container, false)
-            recyclerView = view.findViewById(R.id.AlphrecyclerView)
+            val view = inflater.inflate(R.layout.fragment_date, container, false)
+            recyclerView = view.findViewById(R.id.DaterecyclerView)
             recyclerView.layoutManager = LinearLayoutManager(requireContext())
             adapter = SongAdapter(requireContext(), getSongList())
             recyclerView.adapter = adapter
@@ -60,5 +61,4 @@ class DateFragment : Fragment() {
             }
             return ArrayList(listItems)
         }
-    }
 }
