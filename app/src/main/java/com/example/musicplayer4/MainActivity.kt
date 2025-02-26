@@ -8,10 +8,12 @@ import android.os.Build
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.provider.MediaStore
+import android.view.Menu
 import android.view.MenuItem
 import android.widget.Toast
 import androidx.appcompat.app.ActionBarDrawerToggle
 import androidx.core.app.ActivityCompat
+import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.musicplayer4.databinding.ActivityMainBinding
 import com.google.gson.GsonBuilder
@@ -56,42 +58,16 @@ class MainActivity : AppCompatActivity(){
         binding.root.addDrawerListener(toggle)
         toggle.syncState()
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
+        // Загрузка начального фрагмента
+        if (savedInstanceState == null) {
+            replaceFragment(AlphabitFragment())
+        }
+
         //checking for dark theme
         if(colorIndex== 4 &&  resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_NO)
             Toast.makeText(this, "Black Theme Works Best in Dark Mode!!", Toast.LENGTH_LONG).show()
         MusicListMA = getAllAudio()
-        // Настройка RecyclerView
-        binding.musicRV.setHasFixedSize(true)
-        binding.musicRV.setItemViewCacheSize(13)
-        binding.musicRV.layoutManager = LinearLayoutManager(this@MainActivity)
 
-// Создаем список ListItem для адаптера
-        val listItems = mutableListOf<ListItem>()
-
-// Группируем элементы по первой букве
-        val groupedItems = MusicListMA.groupBy { it.title[0].uppercaseChar() }
-
-// Список всех букв алфавита
-        val alphabet = ('A'..'Z').toList()
-
-// Создаем список ListItem с заголовками и элементами
-        for (letter in alphabet) {
-            val itemsForLetter = groupedItems[letter]
-            if (!itemsForLetter.isNullOrEmpty()) {
-                // Добавляем заголовок (букву)
-                listItems.add(ListItem.Header(letter)) // Используем ListItem.Header вместо ListItem
-
-// Добавляем элементы под этой буквой
-                itemsForLetter.forEach { song ->
-                    listItems.add(ListItem.Song(song)) // Используем ListItem.Song вместо ListItem
-                }
-
-            }
-        }
-
-// Устанавливаем адаптер
-        songAdapter = SongAdapter(this@MainActivity,ArrayList(listItems))
-        binding.musicRV.adapter = songAdapter
         PlaylistActivity.songPlaylist = MusicPlaylist()
         val editor = getSharedPreferences("FAVOURITES", MODE_PRIVATE)
         val jsonStringPlaylist = editor.getString("MusicPlaylist", null)
@@ -200,6 +176,26 @@ class MainActivity : AppCompatActivity(){
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         if(toggle.onOptionsItemSelected(item))
             return true
-        return super.onOptionsItemSelected(item)
+        // Обработка других пунктов меню
+        return when (item.itemId) {
+            R.id.menu_alphabit -> {
+                replaceFragment(AlphabitFragment())
+                true
+            }
+            R.id.menu_playlist -> {
+                replaceFragment(PlaylistFragment())
+                true
+            }
+            else -> super.onOptionsItemSelected(item)
+        }
+    }
+    override fun onCreateOptionsMenu(menu: Menu): Boolean {
+        menuInflater.inflate(R.menu.list_buttons, menu)
+        return true
+    }
+    private fun replaceFragment(fragment: Fragment) {
+        supportFragmentManager.beginTransaction()
+            .replace(R.id.fragment_container, fragment)
+            .commit()
     }
 }
