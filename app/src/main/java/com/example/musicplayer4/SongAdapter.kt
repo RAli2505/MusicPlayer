@@ -57,7 +57,7 @@ class SongAdapter(
         when (holder) {
             is HeaderHolder -> {
                 val header = musicList[position] as ListItem.Header
-                holder.title.text = header.letter.toString()
+                holder.title.text = header.letter
             }
             is SongHolder -> {
                 val song = (musicList[position] as ListItem.Song).music

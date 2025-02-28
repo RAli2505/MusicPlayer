@@ -124,7 +124,8 @@ class MainActivity : AppCompatActivity(){
             MediaStore.Audio.Media.DURATION,
             MediaStore.Audio.Media.DATE_ADDED,
             MediaStore.Audio.Media.DATA,
-            MediaStore.Audio.Media.ALBUM_ID
+            MediaStore.Audio.Media.ALBUM_ID,
+            MediaStore.Audio.Media.GENRE
         )
         val cursor = this.contentResolver.query(
             MediaStore.Audio.Media.EXTERNAL_CONTENT_URI, projection, selection, null,
@@ -138,12 +139,12 @@ class MainActivity : AppCompatActivity(){
                     val albumC = cursor.getString(cursor.getColumnIndexOrThrow(MediaStore.Audio.Media.ALBUM)) ?: "Unknown"
                     val artistC = cursor.getString(cursor.getColumnIndexOrThrow(MediaStore.Audio.Media.ARTIST)) ?: "Unknown"
                     val pathC = cursor.getString(cursor.getColumnIndexOrThrow(MediaStore.Audio.Media.DATA))
+                    val genreC = cursor.getString(cursor.getColumnIndexOrThrow(MediaStore.Audio.Media.GENRE)) ?: "Unknown"
                     val durationC = cursor.getLong(cursor.getColumnIndexOrThrow(MediaStore.Audio.Media.DURATION))
                     val albumIdC = cursor.getLong(cursor.getColumnIndexOrThrow(MediaStore.Audio.Media.ALBUM_ID)).toString()
                     val uri = Uri.parse("content://media/external/audio/albumart")
                     val artUriC = Uri.withAppendedPath(uri, albumIdC).toString()
-                    // Получаем дату добавления
-                    val dateAddedC = cursor.getLong(cursor.getColumnIndexOrThrow(MediaStore.Audio.Media.DATE_ADDED))
+
                     // Only add the music file if the duration is greater than 0
                     if (durationC > 0) {
                         val music = Music(
@@ -154,7 +155,7 @@ class MainActivity : AppCompatActivity(){
                             path = pathC,
                             duration = durationC,
                             artUri = artUriC,
-                            dateAdded = dateAddedC
+                            genre = genreC
                         )
 
                         if (File(music.path).exists()) tempList.add(music)
@@ -184,8 +185,8 @@ class MainActivity : AppCompatActivity(){
                 replaceFragment(AlphabitFragment())
                 true
             }
-            R.id.menu_date -> {
-                replaceFragment(DateFragment())
+            R.id.menu_genre -> {
+                replaceFragment(GenreFragment())
                 true
             }
             else -> super.onOptionsItemSelected(item)

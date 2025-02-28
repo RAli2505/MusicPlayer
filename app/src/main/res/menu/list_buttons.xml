@@ -3,6 +3,6 @@
         android:id="@+id/menu_alphabit"
         android:title="alphabit" />
     <item
-        android:id="@+id/menu_date"
-        android:title="date" />
+        android:id="@+id/menu_genre"
+        android:title="genre" />
 </menu>
