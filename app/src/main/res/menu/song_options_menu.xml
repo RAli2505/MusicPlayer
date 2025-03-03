@@ -1,0 +1,6 @@
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/add_to_playlist"
+        android:title="Добавить в плейлист"
+        android:showAsAction="ifRoom"/>
+</menu>

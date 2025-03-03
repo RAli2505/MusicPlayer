@@ -7,6 +7,9 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
+import android.widget.Toast
+import androidx.appcompat.app.AlertDialog
+import androidx.appcompat.widget.PopupMenu
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
@@ -38,6 +41,7 @@ class SongAdapter(
         val image: ImageView = binding.imageMV
         val duration: TextView = binding.songDuration
         val root: View = binding.root
+        val options:ImageView = binding.icMoreVertical
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
@@ -69,6 +73,21 @@ class SongAdapter(
                     .apply(RequestOptions().placeholder(R.drawable.nota_icon).centerCrop())
                     .into(holder.image)
 
+                holder.options.setOnClickListener { view ->
+                    val popupMenu = PopupMenu(view.context, view)
+                    popupMenu.menuInflater.inflate(R.menu.song_options_menu, popupMenu.menu)
+
+                    popupMenu.setOnMenuItemClickListener { item ->
+                        when (item.itemId) {
+                            R.id.add_to_playlist -> {
+                                addToPlaylist(view.context, song)
+                                true
+                            }
+                            else -> false
+                        }
+                    }
+                    popupMenu.show()
+                }
                 when {
                     playlistDetails -> {
                         holder.root.setOnClickListener {
@@ -133,4 +152,29 @@ class SongAdapter(
         PlaylistActivity.songPlaylist.ref[PlaylistDetails.currentPlaylistPos].playlist.add(song)
         return true
     }
+    private fun addToPlaylist(context: Context, song: Music) {
+        val playlists = getPlaylists()
+
+        if (playlists.isEmpty()) {
+            Toast.makeText(context, "Нет доступных плейлистов", Toast.LENGTH_SHORT).show()
+            return
+        }
+
+        val playlistNames = playlists.map { it.name }.toTypedArray()
+
+        AlertDialog.Builder(context)
+            .setTitle("Выберите плейлист")
+            .setItems(playlistNames) { _, which ->
+                val selectedPlaylist = playlists[which]
+                selectedPlaylist.playlist.add(song) // Исправлено: `playlist`, а не `songs`
+                Toast.makeText(context, "Добавлено в ${selectedPlaylist.name}", Toast.LENGTH_SHORT).show()
+            }
+            .setNegativeButton("Отмена", null)
+            .show()
+    }
+
+    private fun getPlaylists(): ArrayList<Playlist> {
+        return PlaylistActivity.songPlaylist.ref // Или откуда вы получаете плейлисты
+    }
+
 }
