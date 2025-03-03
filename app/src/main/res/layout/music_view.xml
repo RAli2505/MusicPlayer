@@ -48,16 +48,22 @@
         android:layout_width="50dp"
         android:layout_height="match_parent"
         android:layout_alignParentEnd="true"
-        android:layout_gravity="end"
         android:layout_marginHorizontal="5dp"
         android:gravity="center"
         android:text="@string/start_tv"
+        android:layout_marginStart="330dp"
+        android:layout_toEndOf="@id/imageMV"
         android:textColor="?attr/colorOnPrimary" />
 
     <ImageView
-        android:id="@+id/imageView2"
+        android:id="@+id/ic_more_vertical"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        app:srcCompat="@drawable/more_horizontal" />
+        android:layout_gravity="end"
+        android:layout_marginHorizontal="5dp"
+        android:layout_marginTop="20dp"
+        android:backgroundTint="?attr/colorOnPrimary"
+        app:srcCompat="@drawable/ic_more_vert_icon" />
+
 
 </com.google.android.material.card.MaterialCardView>
