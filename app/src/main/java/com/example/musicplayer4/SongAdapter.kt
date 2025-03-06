@@ -166,12 +166,25 @@ class SongAdapter(
             .setTitle("Выберите плейлист")
             .setItems(playlistNames) { _, which ->
                 val selectedPlaylist = playlists[which]
-                selectedPlaylist.playlist.add(song) // Исправлено: `playlist`, а не `songs`
-                Toast.makeText(context, "Добавлено в ${selectedPlaylist.name}", Toast.LENGTH_SHORT).show()
+                val playlist = selectedPlaylist.playlist
+
+                // Проверяем, есть ли песня с таким же id в плейлисте
+                val existingSong = playlist.firstOrNull { it.id == song.id }
+
+                if (existingSong != null) {
+                    // Если песня уже есть, уведомляем пользователя
+                    Toast.makeText(context, "Песня уже есть в плейлисте ${selectedPlaylist.name}", Toast.LENGTH_SHORT).show()
+                } else {
+                    // Если песни нет, добавляем её
+                    playlist.add(song)
+                    Toast.makeText(context, "Добавлено в ${selectedPlaylist.name}", Toast.LENGTH_SHORT).show()
+                }
             }
             .setNegativeButton("Отмена", null)
             .show()
     }
+
+
 
     private fun getPlaylists(): ArrayList<Playlist> {
         return PlaylistActivity.songPlaylist.ref // Или откуда вы получаете плейлисты
