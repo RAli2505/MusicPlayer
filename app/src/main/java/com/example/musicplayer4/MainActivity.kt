@@ -80,6 +80,7 @@ class MainActivity : AppCompatActivity(){
             {
               R.id.ic_playlist -> startActivity(Intent(this@MainActivity, PlaylistActivity::class.java))
               R.id.ic_settings -> startActivity(Intent(this@MainActivity, SettingsActivity::class.java))
+                R.id.ic_audition_history -> startActivity(Intent(this@MainActivity, AuditionHistoryActivity::class.java))
             }
             true
         }

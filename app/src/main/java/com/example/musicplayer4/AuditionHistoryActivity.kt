@@ -14,5 +14,6 @@ class AuditionHistoryActivity : AppCompatActivity() {
         binding = ActivityAuditionHistoryBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
+
     }
 }
