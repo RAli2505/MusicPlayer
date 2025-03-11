@@ -92,6 +92,7 @@ class SongAdapter(
                     playlistDetails -> {
                         holder.root.setOnClickListener {
                             sendIntent(ref = "PlaylistDetailsAdapter", pos = position)
+                            saveLastListenTime(song.id)
                         }
                     }
                     selectionActivity -> {
@@ -100,6 +101,7 @@ class SongAdapter(
                                 holder.root.setBackgroundColor(ContextCompat.getColor(context, R.color.black))
                             else
                                 holder.root.setBackgroundColor(ContextCompat.getColor(context, R.color.white))
+                            saveLastListenTime(song.id)
                         }
                     }
                     else -> {
@@ -109,6 +111,7 @@ class SongAdapter(
                                     sendIntent(ref = "NowPlaying", pos = PlayerActivity.songPosition)
                                 else -> sendIntent(ref = "MusicAdapter", pos = position)
                             }
+                            saveLastListenTime(song.id)
                         }
                     }
                 }
@@ -128,6 +131,12 @@ class SongAdapter(
         return musicList.size
     }
 
+    fun saveLastListenTime(songId: String) {
+        val sharedPreferences = context.getSharedPreferences("MusicPrefs", Context.MODE_PRIVATE)
+        val editor = sharedPreferences.edit()
+        editor.putLong("last_listen_time_$songId", System.currentTimeMillis()) // Сохраняем текущее время
+        editor.apply()
+    }
     fun refreshPlaylist(){
         musicList = ArrayList()
         // Преобразуем список Music в ListItem.Song и создаём новый ArrayList
