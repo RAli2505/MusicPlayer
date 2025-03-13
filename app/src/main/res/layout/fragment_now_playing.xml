@@ -4,7 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:background="@color/brown_app"
+    android:background="?attr/themeColor"
     tools:context=".NowPlaying">
 
     <com.google.android.material.imageview.ShapeableImageView
@@ -23,10 +23,10 @@
         android:layout_alignParentEnd="true"
         android:layout_centerVertical="true"
         android:layout_marginEnd="10dp"
-        android:backgroundTint="@color/black_app"
+        android:backgroundTint="?attr/colorPrimaryVariant"
         app:icon="@drawable/next_icon"
         app:iconSize="40dp"
-        app:iconTint="@color/white_app" />
+        app:iconTint="?attr/colorPrimary" />
 
     <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
         android:id="@+id/prevBtnNP"
@@ -35,10 +35,10 @@
         android:layout_alignParentEnd="true"
         android:layout_centerVertical="true"
         android:layout_marginEnd="130dp"
-        android:backgroundTint="@color/black_app"
+        android:backgroundTint="?attr/colorPrimaryVariant"
         app:icon="@drawable/previous_icon"
         app:iconSize="40dp"
-        app:iconTint="@color/white_app" />
+        app:iconTint="?attr/colorPrimary" />
 
     <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
         android:id="@+id/playPauseBtnNP"
@@ -47,10 +47,10 @@
         android:layout_centerVertical="true"
         android:layout_marginHorizontal="5dp"
         android:layout_toStartOf="@id/nextBtnNP"
-        android:backgroundTint="@color/black_app"
+        android:backgroundTint="?attr/colorPrimaryVariant"
         app:icon="@drawable/play_icon"
         app:iconSize="40dp"
-        app:iconTint="@color/white" />
+        app:iconTint="?attr/colorPrimary" />
 
     <TextView
         android:id="@+id/songNameNP"
@@ -64,7 +64,7 @@
         android:marqueeRepeatLimit="marquee_forever"
         android:singleLine="true"
         android:text="@string/song_name"
-        android:textColor="@color/white_app"
+        android:textColor="?attr/colorOnPrimary"
         android:textSize="18sp"
         android:textStyle="bold" />
 
