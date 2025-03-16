@@ -76,7 +76,6 @@ class SongAdapter(
                 holder.options.setOnClickListener { view ->
                     val popupMenu = PopupMenu(view.context, view)
                     popupMenu.menuInflater.inflate(R.menu.song_options_menu, popupMenu.menu)
-
                     popupMenu.setOnMenuItemClickListener { item ->
                         when (item.itemId) {
                             R.id.add_to_playlist -> {
@@ -88,10 +87,14 @@ class SongAdapter(
                     }
                     popupMenu.show()
                 }
+
+                // Получаем корректный индекс в `MusicListMA`
+                val songIndex = getSongIndexInMusicList(song)
+
                 when {
                     playlistDetails -> {
                         holder.root.setOnClickListener {
-                            sendIntent(ref = "PlaylistDetailsAdapter", pos = position)
+                            sendIntent(ref = "PlaylistDetailsAdapter", pos = songIndex)
                             saveLastListenTime(song.id)
                         }
                     }
@@ -109,7 +112,7 @@ class SongAdapter(
                             when {
                                 song.id == PlayerActivity.nowPlayingId ->
                                     sendIntent(ref = "NowPlaying", pos = PlayerActivity.songPosition)
-                                else -> sendIntent(ref = "MusicAdapter", pos = position)
+                                else -> sendIntent(ref = "MusicAdapter", pos = songIndex)
                             }
                             saveLastListenTime(song.id)
                         }
@@ -118,6 +121,8 @@ class SongAdapter(
             }
         }
     }
+
+
 
     override fun getItemViewType(position: Int): Int {
         return when (musicList[position]) {
@@ -197,6 +202,9 @@ class SongAdapter(
 
     private fun getPlaylists(): ArrayList<Playlist> {
         return PlaylistActivity.songPlaylist.ref // Или откуда вы получаете плейлисты
+    }
+    private fun getSongIndexInMusicList(song: Music): Int {
+        return MainActivity.MusicListMA.indexOfFirst { it.id == song.id }
     }
 
 }
