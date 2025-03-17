@@ -144,6 +144,7 @@ class MainActivity : AppCompatActivity(){
                     val albumIdC = cursor.getLong(cursor.getColumnIndexOrThrow(MediaStore.Audio.Media.ALBUM_ID)).toString()
                     val uri = Uri.parse("content://media/external/audio/albumart")
                     val artUriC = Uri.withAppendedPath(uri, albumIdC).toString()
+                    val dateAddC = cursor.getLong(cursor.getColumnIndexOrThrow(MediaStore.Audio.Media.DATE_ADDED))
 
                     // Only add the music file if the duration is greater than 0
                     if (durationC > 0) {
@@ -155,7 +156,8 @@ class MainActivity : AppCompatActivity(){
                             path = pathC,
                             duration = durationC,
                             artUri = artUriC,
-                            genre = genreC
+                            genre = genreC,
+                            dateAdded = dateAddC
                         )
 
                         if (File(music.path).exists()) tempList.add(music)
@@ -187,6 +189,10 @@ class MainActivity : AppCompatActivity(){
             }
             R.id.menu_genre -> {
                 replaceFragment(GenreFragment())
+                true
+            }
+            R.id.menu_date -> {
+                replaceFragment(DateFragment())
                 true
             }
             else -> super.onOptionsItemSelected(item)

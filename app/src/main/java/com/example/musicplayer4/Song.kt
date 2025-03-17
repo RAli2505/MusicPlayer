@@ -18,7 +18,8 @@ data class Music(
     val duration: Long = 0,
     val path: String,
     val artUri: String,
-    val genre:String){
+    val genre:String,
+    val dateAdded:Long){
     companion object {
         const val TYPE_HEADER = 0
         const val TYPE_ITEM = 1
