@@ -4,6 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="?attr/themeColor"
     tools:context=".PlaylistDetails">
 
 
@@ -34,7 +35,7 @@
             android:contentDescription="@string/playlist_btn"
             android:gravity="center"
             android:text="@string/playlist_btn"
-            android:textColor="@color/black"
+            android:textColor="?attr/colorSecondary"
             android:textSize="25sp"
             android:textStyle="bold"
             android:singleLine="true"/>
@@ -61,7 +62,7 @@
             android:text="@string/playlist_name"
             android:gravity="center|start"
             android:layout_marginHorizontal="5dp"
-            android:textColor="@color/black"
+            android:textColor="?attr/colorSecondary"
             android:textSize="16sp" />
     </LinearLayout>
 
@@ -97,7 +98,7 @@
             android:drawableLeft="@drawable/add_icon"
             android:text="@string/add_song"
             android:textAllCaps="false"
-            android:textColor="?colorOnPrimary"
+            android:textColor="?attr/colorSecondary"
             tools:ignore="RtlHardcoded" />
 
         <!--Remove Button-->
@@ -111,7 +112,7 @@
             android:drawableLeft="@drawable/remove_icon"
             android:text="@string/remove_all"
             android:textAllCaps="false"
-            android:textColor="?colorOnPrimary"
+            android:textColor="?attr/colorSecondary"
             tools:ignore="RtlHardcoded" />
 
     </LinearLayout>

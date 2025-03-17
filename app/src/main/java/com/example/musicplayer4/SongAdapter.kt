@@ -76,6 +76,14 @@ class SongAdapter(
                 holder.options.setOnClickListener { view ->
                     val popupMenu = PopupMenu(view.context, view)
                     popupMenu.menuInflater.inflate(R.menu.song_options_menu, popupMenu.menu)
+                    if (view.context is PlaylistDetails) {
+                        popupMenu.menu.findItem(R.id.remove_from_playlist).isVisible = true
+                        popupMenu.menu.findItem(R.id.add_to_playlist).isVisible = false
+                    } else {
+                        popupMenu.menu.findItem(R.id.remove_from_playlist).isVisible = false
+                        popupMenu.menu.findItem(R.id.add_to_playlist).isVisible = true
+                    }
+
                     popupMenu.setOnMenuItemClickListener { item ->
                         when (item.itemId) {
                             R.id.add_to_playlist -> {

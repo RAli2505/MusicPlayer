@@ -4,6 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="?attr/themeColor"
     tools:context=".SelectionActivity">
 
     <LinearLayout
@@ -22,8 +23,8 @@
             android:layout_height="50dp"
             android:src="@drawable/back_icon"
             android:contentDescription="@string/back_btn"
-            android:backgroundTint="?colorOnPrimary"
-            app:tint="@color/black"
+            android:backgroundTint="@android:color/transparent"
+            app:tint="?attr/colorSecondary"
             android:layout_margin="5dp"/>
     </LinearLayout>
 
