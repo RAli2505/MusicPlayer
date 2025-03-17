@@ -5,7 +5,7 @@
     android:layout_height="match_parent"
     tools:context=".SettingsActivity"
     android:orientation="vertical"
-    android:background="@color/black">
+    android:background="@color/white">
 
     <TextView
         android:layout_width="match_parent"
@@ -38,42 +38,5 @@
             android:tint="@color/light_blue_app"/>
 
     </LinearLayout>
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="50dp"
-        android:orientation="horizontal"
-        android:background="@color/white"
-        android:paddingHorizontal="16dp"
-        android:layout_marginVertical="2dp">
-        <TextView
-            android:layout_width="0dp"
-            android:layout_height="50dp"
-            android:text="@string/sort_by"
-            android:background="@color/white"
-            android:textSize="18sp"
-            android:textColor="@color/black"
-            android:gravity="center|start"
-            android:layout_weight="1"
-            android:paddingStart="5dp"
-            tools:ignore="RtlSymmetry" />
-        <com.google.android.material.imageview.ShapeableImageView
-            android:id="@+id/sortBtn"
-            android:layout_width="50dp"
-            android:layout_height="match_parent"
-            android:src="@drawable/sort_icon"
-            android:tint="@color/cool_pink"
-            android:padding="5dp"/>
-    </LinearLayout>
-
-    <TextView
-        android:id="@+id/versionName"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:text="@string/version_name"
-        android:background="@color/white"
-        android:textSize="18sp"
-        android:textColor="@color/black"
-        android:padding="16dp"/>
 
 </LinearLayout>

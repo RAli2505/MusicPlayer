@@ -19,6 +19,9 @@ class AuditionHistoryActivity : AppCompatActivity() {
         setTheme(MainActivity.currentTheme[MainActivity.colorIndex])
         binding = ActivityAuditionHistoryBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        binding.backBtnAHA.setOnClickListener{
+            finish()
+        }
         // Создаем список ListItem для адаптера
         val listItems = mutableListOf<ListItem>()
 

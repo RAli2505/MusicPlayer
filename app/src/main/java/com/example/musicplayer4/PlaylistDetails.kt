@@ -58,8 +58,7 @@ class PlaylistDetails : AppCompatActivity() {
         super.onResume()
         binding.playlistNamePD.text = PlaylistActivity.songPlaylist.ref[currentPlaylistPos].name
         binding.moreInfoPD.text = "Total ${adapter.itemCount} Songs.\n\n" +
-                "Created On:\n${PlaylistActivity.songPlaylist.ref[currentPlaylistPos].createdOn}\n\n" +
-                "  -- ${PlaylistActivity.songPlaylist.ref[currentPlaylistPos].createdBy}"
+                "Created On:\n${PlaylistActivity.songPlaylist.ref[currentPlaylistPos].createdOn}\n\n"
         if(adapter.itemCount > 0)
         {
             Glide.with(this)

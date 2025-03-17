@@ -12,6 +12,7 @@
         android:title="Settings"/>
     <item
         android:id="@+id/ic_audition_history"
+        android:icon="@drawable/history_line_icon"
         android:title="Audition History"/>
 
 </menu>
