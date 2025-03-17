@@ -1,8 +1,12 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
     <item
-        android:id="@+id/menu_alphabit"
-        android:title="alphabit" />
+        android:id="@+id/menu_alphabet"
+        android:title="by alphabet" />
     <item
         android:id="@+id/menu_genre"
-        android:title="genre" />
+        android:title="by genre" />
+    <item
+        android:id="@+id/menu_date"
+        android:title="by date" />
+
 </menu>

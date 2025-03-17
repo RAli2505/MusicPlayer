@@ -14,7 +14,6 @@ import android.widget.Toast
 import androidx.appcompat.app.ActionBarDrawerToggle
 import androidx.core.app.ActivityCompat
 import androidx.fragment.app.Fragment
-import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.musicplayer4.databinding.ActivityMainBinding
 import com.google.gson.GsonBuilder
 import java.io.File
@@ -60,7 +59,7 @@ class MainActivity : AppCompatActivity(){
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
         // Загрузка начального фрагмента
         if (savedInstanceState == null) {
-            replaceFragment(AlphabitFragment())
+            replaceFragment(AlphabetFragment())
         }
 
         //checking for dark theme
@@ -182,8 +181,8 @@ class MainActivity : AppCompatActivity(){
             return true
         // Обработка других пунктов меню
         return when (item.itemId) {
-            R.id.menu_alphabit -> {
-                replaceFragment(AlphabitFragment())
+            R.id.menu_alphabet -> {
+                replaceFragment(AlphabetFragment())
                 true
             }
             R.id.menu_genre -> {

@@ -8,7 +8,7 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 
-class AlphabitFragment : Fragment() {
+class AlphabetFragment : Fragment() {
     private lateinit var adapter: SongAdapter
     private lateinit var recyclerView: RecyclerView
 
@@ -16,7 +16,7 @@ class AlphabitFragment : Fragment() {
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
-        val view = inflater.inflate(R.layout.fragment_alphabit, container, false)
+        val view = inflater.inflate(R.layout.fragment_alphabet, container, false)
         recyclerView = view.findViewById(R.id.AlphrecyclerView)
         recyclerView.layoutManager = LinearLayoutManager(requireContext())
         adapter = SongAdapter(requireContext(), getSongList())

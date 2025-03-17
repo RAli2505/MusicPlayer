@@ -62,7 +62,7 @@
         android:layout_gravity="end"
         android:layout_marginHorizontal="5dp"
         android:layout_marginTop="20dp"
-        android:backgroundTint="?attr/colorOnPrimary"
+        android:tint="?attr/colorOnPrimary"
         app:srcCompat="@drawable/ic_more_vert_icon" />
 
 
