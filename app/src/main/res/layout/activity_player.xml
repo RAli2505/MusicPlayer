@@ -30,7 +30,7 @@
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            app:tint="?attr/colorPrimary" />
+            app:tint="?attr/colorSecondary" />
 
         <!--        Favourite Button-->
     </androidx.constraintlayout.widget.ConstraintLayout>
@@ -55,7 +55,7 @@
         android:layout_marginHorizontal="20dp"
         android:text="@string/song_name"
         android:textSize="18sp"
-        android:textColor="?attr/colorPrimary"
+        android:textColor="?attr/colorSecondary"
         android:gravity="center"
         android:layout_weight="1"
         android:textIsSelectable="true" />

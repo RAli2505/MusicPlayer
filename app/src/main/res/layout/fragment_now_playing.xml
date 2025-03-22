@@ -64,7 +64,7 @@
         android:marqueeRepeatLimit="marquee_forever"
         android:singleLine="true"
         android:text="@string/song_name"
-        android:textColor="?attr/colorOnPrimary"
+        android:textColor="?attr/colorSecondary"
         android:textSize="18sp"
         android:textStyle="bold" />
 
