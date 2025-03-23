@@ -1,0 +1,31 @@
+<resources>
+    <string name="app_name">Музыкальный плеер4</string>
+    <string name="back_btn">Назад</string>
+    <string name="favourites_btn">Избранное</string>
+    <string name="song_name">Название песни</string>
+    <string name="start_tv">00:00</string>
+    <string name="repeat_btn">Повтор</string>
+    <string name="shuffle_btn">Перемешать</string>
+    <string name="equalizer_btn">Эквалайзер</string>
+    <string name="timer_btn">Таймер</string>
+    <string name="share_btn">Поделиться</string>
+    <string name="total_songs">Всего песен</string>
+    <string name="playlist_name">Название плейлиста</string>
+    <string name="playlist_delete">Удалить</string>
+    <string name="song_img">Изображение песни</string>
+    <string name="playlist_note">Совет: Нажмите на ➕, чтобы создать новый плейлист.</string>
+    <string name="playlist_btn">Плейлисты</string>
+    <string name="remove_all">Удалить все</string>
+    <string name="edit_song">Редактировать</string>
+    <string name="search_view">Поиск</string>
+    <string name="add_to_playlist">Добавить в плейлист</string>
+    <string name="remove_from_playlist">Удалить из плейлиста</string>
+    <string name="list_alphabet">по алфавиту</string>
+    <string name="list_genre">по жанру</string>
+    <string name="list_date">по дате</string>
+    <string name="settings">Настройки</string>
+    <string name="audition_history">История прослушиваний</string>
+    <string name="open">Открыть</string>
+    <string name="close">Закрыть</string>
+    <string name="set_theme">Установить тему</string>
+</resources>

@@ -38,5 +38,16 @@
             android:tint="@color/light_blue_app"/>
 
     </LinearLayout>
+    <Button
+        android:id="@+id/btnEnglish"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="English" />
+
+    <Button
+        android:id="@+id/btnRussian"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Русский" />
 
 </LinearLayout>

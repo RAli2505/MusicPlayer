@@ -47,6 +47,7 @@ class MainActivity : AppCompatActivity(){
     }
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        SettingsActivity.loadLocale(this)
         requestRuntimePermission()
         val themeEditor = getSharedPreferences("THEMES", MODE_PRIVATE)
         colorIndex = themeEditor.getInt("themeIndex", 0)
