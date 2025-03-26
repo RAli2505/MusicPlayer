@@ -32,6 +32,16 @@
             app:layout_constraintTop_toTopOf="parent"
             app:tint="?attr/colorSecondary" />
 
+        <ImageButton
+            android:id="@+id/favouriteBtnPA"
+            android:layout_width="50dp"
+            android:layout_height="50dp"
+            android:src="@drawable/favourite_empty_icon"
+            android:background="?attr/selectableItemBackground"
+            android:layout_marginEnd="20dp"
+            android:contentDescription="@string/favourites_btn"
+            app:tint="@android:color/holo_red_dark" />
+
         <!--        Favourite Button-->
     </androidx.constraintlayout.widget.ConstraintLayout>
 

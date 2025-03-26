@@ -27,6 +27,8 @@ class PlayerActivity : AppCompatActivity(),ServiceConnection, MediaPlayer.OnComp
         var shuffle:Boolean = false
         lateinit var binding: ActivityPlayerBinding
         var nowPlayingId: String = ""
+        var isFavourite: Boolean = false
+        var fIndex: Int = -1
     }
     override fun onCreate(savedInstanceState: Bundle?) {
         setTheme(MainActivity.currentTheme[MainActivity.colorIndex])
@@ -54,6 +56,8 @@ class PlayerActivity : AppCompatActivity(),ServiceConnection, MediaPlayer.OnComp
             }
             "PlaylistDetailsAdapter"->
                 initServiceAndPlaylist(PlaylistActivity.songPlaylist.ref[PlaylistDetails.currentPlaylistPos].playlist, shuffle = false)
+            "FavouriteAdapter"-> initServiceAndPlaylist(FavouriteActivity.favouriteSongs, shuffle = false)
+
         }
         binding.playPauseBtnPA.setOnClickListener {
             if (isPlaying) pauseMusic()
@@ -98,6 +102,19 @@ class PlayerActivity : AppCompatActivity(),ServiceConnection, MediaPlayer.OnComp
                 binding.shuffleBtnPA.setColorFilter(ContextCompat.getColor(this, R.color.white_app))
             }
         }
+        binding.favouriteBtnPA.setOnClickListener {
+            fIndex = favouriteChecker(musicListPA[songPosition].id)
+            if(isFavourite){
+                isFavourite = false
+                binding.favouriteBtnPA.setImageResource(R.drawable.favourite_empty_icon)
+                FavouriteActivity.favouriteSongs.removeAt(fIndex)
+            } else{
+                isFavourite = true
+                binding.favouriteBtnPA.setImageResource(R.drawable.favourite_icon)
+                FavouriteActivity.favouriteSongs.add(musicListPA[songPosition])
+            }
+            FavouriteActivity.favouritesChanged = true
+        }
         binding.equalizerBtnPA.setOnClickListener {
             try {
                 val eqIntent = Intent(AudioEffect.ACTION_DISPLAY_AUDIO_EFFECT_CONTROL_PANEL)
@@ -130,11 +147,14 @@ class PlayerActivity : AppCompatActivity(),ServiceConnection, MediaPlayer.OnComp
     }
 
     private fun setLayout() {
+        fIndex = favouriteChecker(musicListPA[songPosition].id)
         Glide.with(this)
             .load(musicListPA[songPosition].artUri)
             .apply(RequestOptions().placeholder(R.drawable.nota_icon).centerCrop())
             .into(binding.songImgPA)
         binding.songNamePA.text = musicListPA[songPosition].title
+        if(isFavourite) binding.favouriteBtnPA.setImageResource(R.drawable.favourite_icon)
+        else binding.favouriteBtnPA.setImageResource(R.drawable.favourite_empty_icon)
     }
 
     private fun createMediaPlayer() {

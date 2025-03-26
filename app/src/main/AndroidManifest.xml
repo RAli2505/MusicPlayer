@@ -19,6 +19,9 @@
         android:theme="@style/splash_screen"
         tools:targetApi="31">
         <activity
+            android:name=".FavouriteActivity"
+            android:exported="false" />
+        <activity
             android:name=".AuditionHistoryActivity"
             android:exported="false" />
         <activity

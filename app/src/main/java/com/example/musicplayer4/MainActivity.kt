@@ -16,6 +16,7 @@ import androidx.core.app.ActivityCompat
 import androidx.fragment.app.Fragment
 import com.example.musicplayer4.databinding.ActivityMainBinding
 import com.google.gson.GsonBuilder
+import com.google.gson.reflect.TypeToken
 import java.io.File
 
 class MainActivity : AppCompatActivity(){
@@ -68,8 +69,15 @@ class MainActivity : AppCompatActivity(){
             Toast.makeText(this, "Black Theme Works Best in Dark Mode!!", Toast.LENGTH_LONG).show()
         MusicListMA = getAllAudio()
 
-        PlaylistActivity.songPlaylist = MusicPlaylist()
+        FavouriteActivity.favouriteSongs = ArrayList()
         val editor = getSharedPreferences("FAVOURITES", MODE_PRIVATE)
+        val jsonString = editor.getString("FavouriteSongs", null)
+        val typeToken = object : TypeToken<ArrayList<Music>>(){}.type
+        if(jsonString != null){
+            val data: ArrayList<Music> = GsonBuilder().create().fromJson(jsonString, typeToken)
+            FavouriteActivity.favouriteSongs.addAll(data)
+        }
+        PlaylistActivity.songPlaylist = MusicPlaylist()
         val jsonStringPlaylist = editor.getString("MusicPlaylist", null)
         if(jsonStringPlaylist != null){
             val dataPlaylist: MusicPlaylist = GsonBuilder().create().fromJson(jsonStringPlaylist, MusicPlaylist::class.java)
@@ -81,6 +89,7 @@ class MainActivity : AppCompatActivity(){
               R.id.ic_playlist -> startActivity(Intent(this@MainActivity, PlaylistActivity::class.java))
               R.id.ic_settings -> startActivity(Intent(this@MainActivity, SettingsActivity::class.java))
                 R.id.ic_audition_history -> startActivity(Intent(this@MainActivity, AuditionHistoryActivity::class.java))
+                R.id.ic_favourite -> startActivity(Intent(this@MainActivity, FavouriteActivity::class.java))
             }
             true
         }
@@ -174,6 +183,8 @@ class MainActivity : AppCompatActivity(){
         super.onResume()
         //for storing favourites data using shared preferences
         val editor = getSharedPreferences("FAVOURITES", MODE_PRIVATE).edit()
+        val jsonString = GsonBuilder().create().toJson(FavouriteActivity.favouriteSongs)
+        editor.putString("FavouriteSongs", jsonString)
         val jsonStringPlaylist = GsonBuilder().create().toJson(PlaylistActivity.songPlaylist)
         editor.putString("MusicPlaylist", jsonStringPlaylist)
         editor.apply()

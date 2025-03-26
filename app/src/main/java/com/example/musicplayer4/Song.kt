@@ -89,6 +89,16 @@ fun setDialogBtnBackground(context: Context, dialog: AlertDialog) {
         MaterialColors.getColor(context, R.attr.dialogBtnBackground, Color.RED)
     )
 }
+fun favouriteChecker(id: String): Int {
+    PlayerActivity.isFavourite = false
+    FavouriteActivity.favouriteSongs.forEachIndexed { index, music ->
+        if (id == music.id) {
+            PlayerActivity.isFavourite = true
+            return index
+        }
+    }
+    return -1
+}
 fun exitApplication() {
     if (PlayerActivity.musicService != null) {
         PlayerActivity.musicService!!.stopForeground(true)

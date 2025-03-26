@@ -14,5 +14,9 @@
         android:id="@+id/ic_audition_history"
         android:icon="@drawable/history_line_icon"
         android:title="@string/audition_history"/>
+    <item
+        android:id="@+id/ic_favourite"
+        android:icon="@drawable/favourite_icon"
+        android:title="Favourite"/>
 
 </menu>
