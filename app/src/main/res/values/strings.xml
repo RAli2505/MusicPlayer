@@ -28,6 +28,4 @@
     <string name="open">Open</string>
     <string name="close">Close</string>
     <string name="set_theme">Set Theme</string>
-    <!-- TODO: Remove or change this placeholder text -->
-    <string name="hello_blank_fragment">Hello blank fragment</string>
 </resources>
