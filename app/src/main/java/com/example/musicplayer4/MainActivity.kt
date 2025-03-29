@@ -125,8 +125,9 @@ class MainActivity : AppCompatActivity(){
         val tempList = ArrayList<Music>()
 
         // Filter Only Music or Audio Files
-        val selection = MediaStore.Audio.Media.IS_MUSIC + " != 0 AND " + MediaStore.Audio.Media.MIME_TYPE + " LIKE 'audio/%'"
-        val projection = arrayOf(
+        val selection = "${MediaStore.Audio.Media.IS_MUSIC} != 0 AND ${MediaStore.Audio.Media.MIME_TYPE} LIKE 'audio/%'"
+
+        val projection = mutableListOf(
             MediaStore.Audio.Media._ID,
             MediaStore.Audio.Media.TITLE,
             MediaStore.Audio.Media.ALBUM,
@@ -134,31 +135,51 @@ class MainActivity : AppCompatActivity(){
             MediaStore.Audio.Media.DURATION,
             MediaStore.Audio.Media.DATE_ADDED,
             MediaStore.Audio.Media.DATA,
-            MediaStore.Audio.Media.ALBUM_ID,
-            MediaStore.Audio.Media.GENRE
+            MediaStore.Audio.Media.ALBUM_ID
         )
-        val cursor = this.contentResolver.query(
-            MediaStore.Audio.Media.EXTERNAL_CONTENT_URI, projection, selection, null,
-            sortingList[sortOrder], null
-        )
-        if (cursor != null) {
-            if (cursor.moveToFirst()) {
-                do {
-                    val titleC = cursor.getString(cursor.getColumnIndexOrThrow(MediaStore.Audio.Media.TITLE)) ?: "Unknown"
-                    val idC = cursor.getString(cursor.getColumnIndexOrThrow(MediaStore.Audio.Media._ID)) ?: "Unknown"
-                    val albumC = cursor.getString(cursor.getColumnIndexOrThrow(MediaStore.Audio.Media.ALBUM)) ?: "Unknown"
-                    val artistC = cursor.getString(cursor.getColumnIndexOrThrow(MediaStore.Audio.Media.ARTIST)) ?: "Unknown"
-                    val pathC = cursor.getString(cursor.getColumnIndexOrThrow(MediaStore.Audio.Media.DATA))
-                    val genreC = cursor.getString(cursor.getColumnIndexOrThrow(MediaStore.Audio.Media.GENRE)) ?: "Unknown"
-                    val durationC = cursor.getLong(cursor.getColumnIndexOrThrow(MediaStore.Audio.Media.DURATION))
-                    val albumIdC = cursor.getLong(cursor.getColumnIndexOrThrow(MediaStore.Audio.Media.ALBUM_ID)).toString()
-                    val uri = Uri.parse("content://media/external/audio/albumart")
-                    val artUriC = Uri.withAppendedPath(uri, albumIdC).toString()
-                    val dateAddC = cursor.getLong(cursor.getColumnIndexOrThrow(MediaStore.Audio.Media.DATE_ADDED))
 
-                    // Only add the music file if the duration is greater than 0
-                    if (durationC > 0) {
-                        val music = Music(
+        // Добавляем GENRE, только если версия API выше 24
+        if (Build.VERSION.SDK_INT > Build.VERSION_CODES.Q) {
+            projection.add(MediaStore.Audio.Media.GENRE)
+        }
+
+        val cursor = this.contentResolver.query(
+            MediaStore.Audio.Media.EXTERNAL_CONTENT_URI,
+            projection.toTypedArray(),
+            selection,
+            null,
+            sortingList[sortOrder],
+            null
+        )
+
+        cursor?.use {
+            val idIndex = it.getColumnIndexOrThrow(MediaStore.Audio.Media._ID)
+            val titleIndex = it.getColumnIndexOrThrow(MediaStore.Audio.Media.TITLE)
+            val albumIndex = it.getColumnIndexOrThrow(MediaStore.Audio.Media.ALBUM)
+            val artistIndex = it.getColumnIndexOrThrow(MediaStore.Audio.Media.ARTIST)
+            val dataIndex = it.getColumnIndexOrThrow(MediaStore.Audio.Media.DATA)
+            val durationIndex = it.getColumnIndexOrThrow(MediaStore.Audio.Media.DURATION)
+            val albumIdIndex = it.getColumnIndexOrThrow(MediaStore.Audio.Media.ALBUM_ID)
+            val dateAddedIndex = it.getColumnIndexOrThrow(MediaStore.Audio.Media.DATE_ADDED)
+            val genreIndex = if (Build.VERSION.SDK_INT > Build.VERSION_CODES.Q) it.getColumnIndexOrThrow(MediaStore.Audio.Media.GENRE) else -1
+
+            while (it.moveToNext()) {
+                val titleC = it.getString(titleIndex) ?: "Unknown"
+                val idC = it.getString(idIndex) ?: "Unknown"
+                val albumC = it.getString(albumIndex) ?: "Unknown"
+                val artistC = it.getString(artistIndex) ?: "Unknown"
+                val pathC = it.getString(dataIndex)
+                val durationC = it.getLong(durationIndex)
+                val albumIdC = it.getLong(albumIdIndex).toString()
+                val dateAddC = it.getLong(dateAddedIndex)
+                val genreC = if (genreIndex != -1) it.getString(genreIndex) ?: "Unknown" else "Unknown"
+
+                val uri = Uri.parse("content://media/external/audio/albumart")
+                val artUriC = Uri.withAppendedPath(uri, albumIdC).toString()
+
+                if (durationC > 0 && File(pathC).exists()) {
+                    tempList.add(
+                        Music(
                             id = idC,
                             title = titleC,
                             album = albumC,
@@ -169,13 +190,11 @@ class MainActivity : AppCompatActivity(){
                             genre = genreC,
                             dateAdded = dateAddC
                         )
-
-                        if (File(music.path).exists()) tempList.add(music)
-                    }
-                } while (cursor.moveToNext())
+                    )
+                }
             }
-            cursor.close()
         }
+
         return tempList
     }
 
