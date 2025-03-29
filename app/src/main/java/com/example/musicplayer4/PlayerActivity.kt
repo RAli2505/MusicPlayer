@@ -56,7 +56,6 @@ class PlayerActivity : AppCompatActivity(),ServiceConnection, MediaPlayer.OnComp
             }
             "PlaylistDetailsAdapter"->
                 initServiceAndPlaylist(PlaylistActivity.songPlaylist.ref[PlaylistDetails.currentPlaylistPos].playlist, shuffle = false)
-            "FavouriteAdapter"-> initServiceAndPlaylist(FavouriteActivity.favouriteSongs, shuffle = false)
 
         }
         binding.playPauseBtnPA.setOnClickListener {

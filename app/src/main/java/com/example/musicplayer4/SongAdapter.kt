@@ -214,5 +214,11 @@ class SongAdapter(
     private fun getSongIndexInMusicList(song: Music): Int {
         return MainActivity.MusicListMA.indexOfFirst { it.id == song.id }
     }
+    fun updateFavourites(newList: ArrayList<Music>){
+        musicList = ArrayList()
+        musicList.addAll(newList.map { ListItem.Song(it) } // Преобразуем Music -> ListItem.Song
+            .toCollection(ArrayList()))
+        notifyDataSetChanged()
+    }
 
 }

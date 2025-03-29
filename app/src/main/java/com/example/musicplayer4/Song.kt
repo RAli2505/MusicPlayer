@@ -19,12 +19,7 @@ data class Music(
     val path: String,
     val artUri: String,
     val genre:String,
-    val dateAdded:Long){
-    companion object {
-        const val TYPE_HEADER = 0
-        const val TYPE_ITEM = 1
-    }
-}
+    val dateAdded:Long)
 
 class Playlist {
     lateinit var name: String
