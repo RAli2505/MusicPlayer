@@ -16,6 +16,7 @@ import com.bumptech.glide.Glide
 import com.bumptech.glide.request.RequestOptions
 import com.example.musicplayer4.databinding.HeaderViewBinding
 import com.example.musicplayer4.databinding.MusicViewBinding
+import com.google.gson.GsonBuilder
 
 class SongAdapter(
     private val context: Context,
@@ -88,6 +89,10 @@ class SongAdapter(
                         when (item.itemId) {
                             R.id.add_to_playlist -> {
                                 addToPlaylist(view.context, song)
+                                true
+                            }
+                            R.id.remove_from_playlist -> {
+                                removeFromPlaylist(song)
                                 true
                             }
                             else -> false
@@ -220,5 +225,33 @@ class SongAdapter(
             .toCollection(ArrayList()))
         notifyDataSetChanged()
     }
+    private fun removeFromPlaylist(song: Music) {
+        val iterator = musicList.iterator()
+        while (iterator.hasNext()) {
+            val item = iterator.next()
+            if (item is ListItem.Song && item.music.id == song.id) {
+                iterator.remove()
+                notifyDataSetChanged()
+
+                // Обновляем данные в `PlaylistActivity.songPlaylist`
+                PlaylistActivity.songPlaylist.ref[PlaylistDetails.currentPlaylistPos].playlist =
+                    musicList.map { (it as ListItem.Song).music } as ArrayList<Music>
+
+                // Сохраняем обновленные данные
+                savePlaylistToPreferences()
+                return
+            }
+        }
+    }
+
+    // Функция сохранения данных плейлиста в SharedPreferences
+    private fun savePlaylistToPreferences() {
+        val editor = context.getSharedPreferences("FAVOURITES", Context.MODE_PRIVATE).edit()
+        val jsonStringPlaylist = GsonBuilder().create().toJson(PlaylistActivity.songPlaylist)
+        editor.putString("MusicPlaylist", jsonStringPlaylist)
+        editor.apply()
+    }
+
+
 
 }
