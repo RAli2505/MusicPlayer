@@ -28,4 +28,6 @@
     <string name="open">Open</string>
     <string name="close">Close</string>
     <string name="set_theme">Set Theme</string>
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
 </resources>

@@ -28,12 +28,20 @@ class SelectionActivity : AppCompatActivity() {
 
         binding.selectionRV.adapter = adapter
         binding.backBtnSA.setOnClickListener { finish() }
+        // Сохраняем выбранные песни и возвращаем результат
+        binding.saveBtnPD.setOnClickListener {
+            saveSelectedSongs()
+            setResult(RESULT_OK)
+            finish()
+        }
+
+        binding.cancelBtnPD.setOnClickListener {
+            setResult(RESULT_CANCELED)
+            finish()
+        }
 
     }
-    override fun onDestroy() {
-        super.onDestroy()
-        saveSelectedSongs()
-    }
+
 
     private fun saveSelectedSongs() {
         val sharedPref = getSharedPreferences("SELECTION_PREFS", MODE_PRIVATE)

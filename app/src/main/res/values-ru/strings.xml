@@ -28,4 +28,6 @@
     <string name="open">Открыть</string>
     <string name="close">Закрыть</string>
     <string name="set_theme">Установить тему</string>
+    <string name="save">Сохранить</string>
+    <string name="cancel">Отмена</string>
 </resources>
