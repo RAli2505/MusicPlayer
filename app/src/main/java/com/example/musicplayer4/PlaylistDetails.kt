@@ -41,17 +41,21 @@ class PlaylistDetails : AppCompatActivity() {
             val builder = MaterialAlertDialogBuilder(this)
             builder.setTitle("Remove")
                 .setMessage("Do you want to remove all songs from playlist?")
-                .setPositiveButton("Yes"){ dialog, _ ->
+                .setPositiveButton("Yes") { dialog, _ ->
                     PlaylistActivity.songPlaylist.ref[currentPlaylistPos].playlist.clear()
+                    adapter.selectedSongs.clear()
+                    val sharedPref = getSharedPreferences("SELECTION_PREFS", MODE_PRIVATE)
+                    sharedPref.edit().remove("SELECTED_SONGS").apply()
+
                     adapter.refreshPlaylist()
+                    adapter.notifyDataSetChanged() // Обновляем UI
                     dialog.dismiss()
                 }
-                .setNegativeButton("No"){dialog, _ ->
+                .setNegativeButton("No") { dialog, _ ->
                     dialog.dismiss()
                 }
             val customDialog = builder.create()
             customDialog.show()
-
         }
     }
     override fun onResume() {

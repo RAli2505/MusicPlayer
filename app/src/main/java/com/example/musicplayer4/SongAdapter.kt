@@ -23,7 +23,7 @@ class SongAdapter(
     private var musicList: ArrayList<ListItem>, // Используем List<ListItem> вместо ArrayList<Music>
     private val playlistDetails: Boolean = false,
     private val selectionActivity: Boolean = false,
-    private val selectedSongs: MutableSet<String> = mutableSetOf() // <-- сюда передаём
+    val selectedSongs: MutableSet<String> = mutableSetOf() // <-- сюда передаём
 ) : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
 
     companion object {
