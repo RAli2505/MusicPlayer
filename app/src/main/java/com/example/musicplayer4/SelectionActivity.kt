@@ -8,18 +8,45 @@ import com.example.musicplayer4.databinding.ActivitySelectionBinding
 class SelectionActivity : AppCompatActivity() {
     private lateinit var binding: ActivitySelectionBinding
     private lateinit var adapter: SongAdapter
+    private val selectedSongs = mutableSetOf<String>()
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setTheme(MainActivity.currentTheme[MainActivity.colorIndex])
         binding = ActivitySelectionBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        loadSelectedSongs()
         binding.selectionRV.setItemViewCacheSize(30)
         binding.selectionRV.setHasFixedSize(true)
         binding.selectionRV.layoutManager = LinearLayoutManager(this)
-        adapter = SongAdapter(this, MainActivity.MusicListMA.map { ListItem.Song(it) }.toCollection(ArrayList()), selectionActivity = true)
+        adapter = SongAdapter(
+            context = this,
+            musicList = MainActivity.MusicListMA.map { ListItem.Song(it) }.toCollection(ArrayList()),
+            selectionActivity = true,
+            selectedSongs = selectedSongs // <-- передаём!
+        )
+
         binding.selectionRV.adapter = adapter
         binding.backBtnSA.setOnClickListener { finish() }
 
     }
+    override fun onDestroy() {
+        super.onDestroy()
+        saveSelectedSongs()
+    }
+
+    private fun saveSelectedSongs() {
+        val sharedPref = getSharedPreferences("SELECTION_PREFS", MODE_PRIVATE)
+        val editor = sharedPref.edit()
+        editor.putStringSet("SELECTED_SONGS", selectedSongs)
+        editor.apply()
+    }
+    private fun loadSelectedSongs() {
+        val sharedPref = getSharedPreferences("SELECTION_PREFS", MODE_PRIVATE)
+        val savedSet = sharedPref.getStringSet("SELECTED_SONGS", emptySet())
+        selectedSongs.clear()
+        selectedSongs.addAll(savedSet ?: emptySet())
+    }
+
 
 }

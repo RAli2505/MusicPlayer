@@ -22,7 +22,8 @@ class SongAdapter(
     private val context: Context,
     private var musicList: ArrayList<ListItem>, // Используем List<ListItem> вместо ArrayList<Music>
     private val playlistDetails: Boolean = false,
-    private val selectionActivity: Boolean = false
+    private val selectionActivity: Boolean = false,
+    private val selectedSongs: MutableSet<String> = mutableSetOf() // <-- сюда передаём
 ) : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
 
     companion object {
@@ -64,11 +65,13 @@ class SongAdapter(
                 val header = musicList[position] as ListItem.Header
                 holder.title.text = header.letter
             }
+
             is SongHolder -> {
                 val song = (musicList[position] as ListItem.Song).music
                 holder.title.text = song.title
                 holder.album.text = song.album
                 holder.duration.text = formatDuration(song.duration)
+
                 Glide.with(context)
                     .load(song.artUri)
                     .apply(RequestOptions().placeholder(R.drawable.nota_icon).centerCrop())
@@ -101,7 +104,13 @@ class SongAdapter(
                     popupMenu.show()
                 }
 
-                // Получаем корректный индекс в `MusicListMA`
+                if (selectedSongs.contains(song.id)) {
+                    holder.root.setBackgroundColor(ContextCompat.getColor(context, R.color.black))
+                } else {
+                    holder.root.setBackgroundColor(ContextCompat.getColor(context, R.color.white))
+                }
+
+
                 val songIndex = getSongIndexInMusicList(song)
 
                 when {
@@ -113,10 +122,13 @@ class SongAdapter(
                     }
                     selectionActivity -> {
                         holder.root.setOnClickListener {
-                            if (addSong(song))
+                            if (addSong(song)) {
+                                selectedSongs.add(song.id)
                                 holder.root.setBackgroundColor(ContextCompat.getColor(context, R.color.black))
-                            else
+                            } else {
+                                selectedSongs.remove(song.id)
                                 holder.root.setBackgroundColor(ContextCompat.getColor(context, R.color.white))
+                            }
                             saveLastListenTime(song.id)
                         }
                     }
@@ -134,6 +146,7 @@ class SongAdapter(
             }
         }
     }
+
 
 
 
