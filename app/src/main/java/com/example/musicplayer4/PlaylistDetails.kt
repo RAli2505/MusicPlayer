@@ -1,8 +1,11 @@
 package com.example.musicplayer4
 
+import android.app.Activity
 import android.content.Intent
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
+import androidx.activity.result.ActivityResultLauncher
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.bumptech.glide.Glide
 import com.bumptech.glide.request.RequestOptions
@@ -13,7 +16,7 @@ import com.google.gson.GsonBuilder
 class PlaylistDetails : AppCompatActivity() {
     private lateinit var binding: ActivityPlaylistDetailsBinding
     private lateinit var adapter: SongAdapter
-
+    private lateinit var addSongsLauncher: ActivityResultLauncher<Intent>
     companion object{
         var currentPlaylistPos: Int = -1
     }
@@ -22,6 +25,25 @@ class PlaylistDetails : AppCompatActivity() {
         setTheme(MainActivity.currentTheme[MainActivity.colorIndex])
         binding = ActivityPlaylistDetailsBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        addSongsLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+            if (result.resultCode == Activity.RESULT_OK) {
+                val selectedSongIds = result.data?.getStringArrayListExtra("SELECTED_SONGS")
+                if (!selectedSongIds.isNullOrEmpty()) {
+                    val allSongs = MainActivity.MusicListMA
+                    val playlist = PlaylistActivity.songPlaylist.ref[currentPlaylistPos].playlist
+                    val existingIds = playlist.map { it.id }.toSet()
+
+                    val newSongs = allSongs.filter { selectedSongIds.contains(it.id) && it.id !in existingIds }
+
+                    playlist.addAll(newSongs)
+
+                    // Обновляем адаптер
+                    adapter.refreshPlaylist()
+                    adapter.notifyDataSetChanged()
+                }
+
+            }
+        }
         currentPlaylistPos = intent.extras?.get("index") as Int
         try{PlaylistActivity.songPlaylist.ref[currentPlaylistPos].playlist =
             checkPlaylist(playlist = PlaylistActivity.songPlaylist.ref[currentPlaylistPos].playlist)}
@@ -35,8 +57,9 @@ class PlaylistDetails : AppCompatActivity() {
         binding.playlistDetailsRV.adapter = adapter
         binding.backBtnPD.setOnClickListener { finish() }
         binding.addBtnPD.setOnClickListener {
-            startActivity(Intent(this, SelectionActivity::class.java))
+            addSongsLauncher.launch(Intent(this, SelectionActivity::class.java))
         }
+
         binding.removeAllPD.setOnClickListener {
             val builder = MaterialAlertDialogBuilder(this)
             builder.setTitle("Remove")

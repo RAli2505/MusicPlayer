@@ -1,5 +1,6 @@
 package com.example.musicplayer4
 
+import android.content.Intent
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -31,7 +32,9 @@ class SelectionActivity : AppCompatActivity() {
         // Сохраняем выбранные песни и возвращаем результат
         binding.saveBtnPD.setOnClickListener {
             saveSelectedSongs()
-            setResult(RESULT_OK)
+            val intent = Intent()
+            intent.putStringArrayListExtra("SELECTED_SONGS", ArrayList(selectedSongs))
+            setResult(RESULT_OK,intent)
             finish()
         }
 
