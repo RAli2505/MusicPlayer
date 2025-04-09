@@ -57,8 +57,11 @@ class PlaylistDetails : AppCompatActivity() {
         binding.playlistDetailsRV.adapter = adapter
         binding.backBtnPD.setOnClickListener { finish() }
         binding.addBtnPD.setOnClickListener {
-            addSongsLauncher.launch(Intent(this, SelectionActivity::class.java))
+            val intent = Intent(this, SelectionActivity::class.java)
+            intent.putExtra("playlist_index", currentPlaylistPos)
+            addSongsLauncher.launch(intent)
         }
+
 
         binding.removeAllPD.setOnClickListener {
             val builder = MaterialAlertDialogBuilder(this)
@@ -67,8 +70,10 @@ class PlaylistDetails : AppCompatActivity() {
                 .setPositiveButton("Yes") { dialog, _ ->
                     PlaylistActivity.songPlaylist.ref[currentPlaylistPos].playlist.clear()
                     adapter.selectedSongs.clear()
+                    // Удаляем сохранённые выбранные песни из SharedPreferences
                     val sharedPref = getSharedPreferences("SELECTION_PREFS", MODE_PRIVATE)
-                    sharedPref.edit().remove("SELECTED_SONGS").apply()
+                    val key = "SELECTED_SONGS_PLAYLIST_$currentPlaylistPos"
+                    sharedPref.edit().remove(key).apply()
 
                     adapter.refreshPlaylist()
                     adapter.notifyDataSetChanged() // Обновляем UI

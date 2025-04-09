@@ -31,18 +31,32 @@ class PlaylistViewAdapter(private val context: Context, private var playlistList
             val builder = MaterialAlertDialogBuilder(context)
             builder.setTitle(playlistList[position].name)
                 .setMessage("Do you want to delete playlist?")
-                .setPositiveButton("Yes"){ dialog, _ ->
+                .setPositiveButton("Yes") { dialog, _ ->
+                    // Удаляем сам плейлист
                     PlaylistActivity.songPlaylist.ref.removeAt(position)
+
+                    // Получаем SharedPreferences
+                    val sharedPref = context.getSharedPreferences("SELECTION_PREFS", Context.MODE_PRIVATE)
+                    val editor = sharedPref.edit()
+
+                    // Удаляем ВСЕ ключи для selectedSongs, т.к. индексы плейлистов поменялись
+                    for (i in PlaylistActivity.songPlaylist.ref.indices) {
+                        editor.remove("SELECTED_SONGS_PLAYLIST_$i")
+                    }
+
+                    editor.apply()
+
+                    // Обновляем адаптер/список
                     refreshPlaylist()
                     dialog.dismiss()
                 }
-                .setNegativeButton("No"){dialog, _ ->
+                .setNegativeButton("No") { dialog, _ ->
                     dialog.dismiss()
                 }
             val customDialog = builder.create()
             customDialog.show()
-
         }
+
         holder.root.setOnClickListener {
             val intent = Intent(context, PlaylistDetails::class.java)
             intent.putExtra("index", position)

@@ -16,22 +16,28 @@ class SelectionActivity : AppCompatActivity() {
         setTheme(MainActivity.currentTheme[MainActivity.colorIndex])
         binding = ActivitySelectionBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        loadSelectedSongs()
+        val playlistIndex = intent.getIntExtra("playlist_index", -1)
+
+        if (playlistIndex != -1) {
+            loadSelectedSongs(playlistIndex)
+        }
         binding.selectionRV.setItemViewCacheSize(30)
         binding.selectionRV.setHasFixedSize(true)
         binding.selectionRV.layoutManager = LinearLayoutManager(this)
+
+
         adapter = SongAdapter(
             context = this,
             musicList = MainActivity.MusicListMA.map { ListItem.Song(it) }.toCollection(ArrayList()),
             selectionActivity = true,
-            selectedSongs = selectedSongs // <-- передаём!
+            selectedSongs = selectedSongs
         )
 
         binding.selectionRV.adapter = adapter
         binding.backBtnSA.setOnClickListener { finish() }
         // Сохраняем выбранные песни и возвращаем результат
         binding.saveBtnPD.setOnClickListener {
-            saveSelectedSongs()
+            saveSelectedSongs(playlistIndex)
             val intent = Intent()
             intent.putStringArrayListExtra("SELECTED_SONGS", ArrayList(selectedSongs))
             setResult(RESULT_OK,intent)
@@ -44,19 +50,19 @@ class SelectionActivity : AppCompatActivity() {
         }
 
     }
-
-
-    private fun saveSelectedSongs() {
+    private fun loadSelectedSongs(playlistIndex: Int) {
         val sharedPref = getSharedPreferences("SELECTION_PREFS", MODE_PRIVATE)
-        val editor = sharedPref.edit()
-        editor.putStringSet("SELECTED_SONGS", selectedSongs)
-        editor.apply()
-    }
-    private fun loadSelectedSongs() {
-        val sharedPref = getSharedPreferences("SELECTION_PREFS", MODE_PRIVATE)
-        val savedSet = sharedPref.getStringSet("SELECTED_SONGS", emptySet())
+        val key = "SELECTED_SONGS_PLAYLIST_$playlistIndex"
+        val savedSet = sharedPref.getStringSet(key, emptySet())
         selectedSongs.clear()
         selectedSongs.addAll(savedSet ?: emptySet())
+    }
+    private fun saveSelectedSongs(playlistIndex: Int) {
+        val sharedPref = getSharedPreferences("SELECTION_PREFS", MODE_PRIVATE)
+        val editor = sharedPref.edit()
+        val key = "SELECTED_SONGS_PLAYLIST_$playlistIndex"
+        editor.putStringSet(key, selectedSongs)
+        editor.apply()
     }
 
 
