@@ -2,6 +2,7 @@ package com.example.musicplayer4
 
 import android.content.Context
 import android.content.Intent
+import android.util.TypedValue
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -104,13 +105,6 @@ class SongAdapter(
                     popupMenu.show()
                 }
 
-                if (selectedSongs.contains(song.id)) {
-                    holder.root.setBackgroundColor(ContextCompat.getColor(context, R.color.black))
-                } else {
-                    holder.root.setBackgroundColor(ContextCompat.getColor(context, R.color.white))
-                }
-
-
                 val songIndex = getSongIndexInMusicList(song)
 
                 when {
@@ -127,7 +121,13 @@ class SongAdapter(
                                 holder.root.setBackgroundColor(ContextCompat.getColor(context, R.color.black))
                             } else {
                                 selectedSongs.remove(song.id)
-                                holder.root.setBackgroundColor(ContextCompat.getColor(context, R.color.white))
+                                val typedValue = TypedValue()
+                                context.theme.resolveAttribute(
+                                    com.google.android.material.R.attr.colorPrimaryVariant,  // или R.attr.colorPrimaryVariant
+                                    typedValue,
+                                    true
+                                )
+                                holder.root.setBackgroundColor(typedValue.data)
                             }
                             saveLastListenTime(song.id)
                         }
