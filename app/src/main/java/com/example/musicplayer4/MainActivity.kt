@@ -12,7 +12,9 @@ import android.view.Menu
 import android.view.MenuItem
 import android.widget.Toast
 import androidx.appcompat.app.ActionBarDrawerToggle
+import androidx.appcompat.widget.PopupMenu
 import androidx.core.app.ActivityCompat
+import androidx.core.view.GravityCompat
 import androidx.fragment.app.Fragment
 import com.example.musicplayer4.databinding.ActivityMainBinding
 import com.google.gson.GsonBuilder
@@ -21,8 +23,6 @@ import java.io.File
 
 class MainActivity : AppCompatActivity(){
     private lateinit var binding: ActivityMainBinding
-    private lateinit var toggle: ActionBarDrawerToggle
-    private lateinit var songAdapter: SongAdapter
 
     companion object{
         lateinit var MusicListMA : ArrayList<Music>
@@ -34,16 +34,6 @@ class MainActivity : AppCompatActivity(){
             R.style.coolPink,
             R.style.coolBlue
         )
-        val currentColorNav = arrayOf(
-            R.style.coolPinkNav, R.style.coolBlueNav
-        )
-        val currentGradient = arrayOf(
-            R.drawable.gradient_pink,
-            R.drawable.gradient_blue,
-            R.drawable.gradient_purple,
-            R.drawable.gradient_green,
-            R.drawable.gradient_black
-        )
         var sortOrder: Int = 0
     }
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -52,16 +42,19 @@ class MainActivity : AppCompatActivity(){
         requestRuntimePermission()
         val themeEditor = getSharedPreferences("THEMES", MODE_PRIVATE)
         colorIndex = themeEditor.getInt("themeIndex", 0)
-        setTheme(currentColorNav[colorIndex])
+        setTheme(currentTheme[colorIndex])
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        toggle = ActionBarDrawerToggle(this, binding.root,R.string.open, R.string.close)
-        binding.root.addDrawerListener(toggle)
-        toggle.syncState()
-        supportActionBar?.setDisplayHomeAsUpEnabled(true)
         // Загрузка начального фрагмента
         if (savedInstanceState == null) {
             replaceFragment(AlphabetFragment())
+        }
+        binding.menuIcon.setOnClickListener {
+            if (binding.drawerLayout.isDrawerOpen(GravityCompat.START)) {
+                binding.drawerLayout.closeDrawer(GravityCompat.START)
+            } else {
+                binding.drawerLayout.openDrawer(GravityCompat.START)
+            }
         }
 
         //checking for dark theme
@@ -92,6 +85,30 @@ class MainActivity : AppCompatActivity(){
                 R.id.ic_favourite -> startActivity(Intent(this@MainActivity, FavouriteActivity::class.java))
             }
             true
+        }
+        binding.imageViewAlphabet.setOnClickListener { view ->
+            val popupMenu = PopupMenu(this, view)
+            popupMenu.menuInflater.inflate(R.menu.list_buttons, popupMenu.menu)
+
+            popupMenu.setOnMenuItemClickListener { item ->
+                when (item.itemId) {
+                    R.id.menu_alphabet -> {
+                        replaceFragment(AlphabetFragment())
+                        true
+                    }
+                    R.id.menu_genre -> {
+                        replaceFragment(GenreFragment())
+                        true
+                    }
+                    R.id.menu_date -> {
+                        replaceFragment(DateFragment())
+                        true
+                    }
+                    else -> false
+                }
+            }
+
+            popupMenu.show()
         }
     }
     private fun requestRuntimePermission() :Boolean{
@@ -207,31 +224,6 @@ class MainActivity : AppCompatActivity(){
         val jsonStringPlaylist = GsonBuilder().create().toJson(PlaylistActivity.songPlaylist)
         editor.putString("MusicPlaylist", jsonStringPlaylist)
         editor.apply()
-    }
-
-    override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        if(toggle.onOptionsItemSelected(item))
-            return true
-        // Обработка других пунктов меню
-        return when (item.itemId) {
-            R.id.menu_alphabet -> {
-                replaceFragment(AlphabetFragment())
-                true
-            }
-            R.id.menu_genre -> {
-                replaceFragment(GenreFragment())
-                true
-            }
-            R.id.menu_date -> {
-                replaceFragment(DateFragment())
-                true
-            }
-            else -> super.onOptionsItemSelected(item)
-        }
-    }
-    override fun onCreateOptionsMenu(menu: Menu): Boolean {
-        menuInflater.inflate(R.menu.list_buttons, menu)
-        return true
     }
     private fun replaceFragment(fragment: Fragment) {
         supportFragmentManager.beginTransaction()

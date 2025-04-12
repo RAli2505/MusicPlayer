@@ -9,19 +9,27 @@
     android:fitsSystemWindows="false"
     tools:context=".MainActivity">
 
-
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:orientation="vertical">
+        android:layout_height="match_parent">
 
+        <ImageView
+            android:id="@+id/menuIcon"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:clickable="true"
+            android:focusable="true"
+            android:paddingLeft="16dp"
+            android:paddingTop="16dp"
+            android:src="@drawable/baseline_dehaze_48"
+            tools:layout_editor_absoluteX="16dp" />
 
 
         <FrameLayout
             android:id="@+id/fragment_container"
             android:layout_width="match_parent"
-            android:layout_height="match_parent" />
-
+            android:layout_height="wrap_content"
+            app:layout_constraintTop_toBottomOf="@+id/menuIcon" />
         <androidx.fragment.app.FragmentContainerView
             android:id="@+id/nowPlaying"
             android:name="com.example.musicplayer4.NowPlaying"
@@ -30,7 +38,19 @@
             app:layout_constraintBottom_toBottomOf="parent"
             tools:layout="@layout/fragment_now_playing" />
 
+        <ImageView
+            android:id="@+id/imageViewAlphabet"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:layout_constraintBottom_toTopOf="@+id/fragment_container"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            android:paddingRight="16dp"
+            android:paddingTop="16dp"
+            app:srcCompat="@drawable/ic_alphabetical_sort" />
+
     </androidx.constraintlayout.widget.ConstraintLayout>
+
 
     <com.google.android.material.navigation.NavigationView
         android:id="@+id/navView"
