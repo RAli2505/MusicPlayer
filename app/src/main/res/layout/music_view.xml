@@ -30,7 +30,7 @@
         android:textColor="?attr/colorOnPrimary" />
 
     <TextView
-        android:id="@+id/songAlbumMV"
+        android:id="@+id/songArtistMV"
         android:layout_width="wrap_content"
         android:layout_height="25dp"
         android:layout_marginStart="70dp"
