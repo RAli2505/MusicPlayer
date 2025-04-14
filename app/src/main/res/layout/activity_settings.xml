@@ -5,7 +5,8 @@
     android:layout_height="match_parent"
     tools:context=".SettingsActivity"
     android:orientation="vertical"
-    android:background="@color/white">
+    android:background="@color/white"
+    android:padding="16dp">
 
     <TextView
         android:layout_width="match_parent"
@@ -21,33 +22,43 @@
         android:layout_width="match_parent"
         android:layout_height="60dp"
         android:orientation="horizontal"
-        android:background="@color/white">
+        android:background="@color/white"
+        android:layout_marginTop="8dp">
+
         <com.google.android.material.imageview.ShapeableImageView
             android:id="@+id/coolPinkTheme"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
             android:src="@drawable/circle_icon"
-            android:tint="@color/brown_app"/>
+            android:tint="@color/brown_app" />
+
         <com.google.android.material.imageview.ShapeableImageView
             android:id="@+id/coolBlueTheme"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
             android:src="@drawable/circle_icon"
-            android:tint="@color/light_blue_app"/>
-
+            android:tint="@color/light_blue_app" />
     </LinearLayout>
+
+    <!-- Кнопки размещены вертикально -->
     <Button
         android:id="@+id/btnEnglish"
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:backgroundTint="?attr/colorPrimaryVariant"
+        android:textColor="?attr/colorSecondary"
         android:text="English" />
 
     <Button
         android:id="@+id/btnRussian"
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Русский" />
+        android:layout_marginTop="8dp"
+        android:backgroundTint="?attr/colorPrimaryVariant"
+        android:text="Русский"
+        android:textColor="?attr/colorSecondary" />
 
 </LinearLayout>
