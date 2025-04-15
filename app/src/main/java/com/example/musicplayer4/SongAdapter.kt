@@ -2,6 +2,7 @@ package com.example.musicplayer4
 
 import android.content.Context
 import android.content.Intent
+import android.content.res.ColorStateList
 import android.util.TypedValue
 import android.view.LayoutInflater
 import android.view.View
@@ -18,6 +19,7 @@ import com.bumptech.glide.request.RequestOptions
 import com.example.musicplayer4.databinding.HeaderViewBinding
 import com.example.musicplayer4.databinding.MusicViewBinding
 import com.google.gson.GsonBuilder
+import androidx.core.view.ViewCompat
 
 class SongAdapter(
     private val context: Context,
@@ -73,10 +75,25 @@ class SongAdapter(
                 holder.artist.text = song.artist
                 holder.duration.text = formatDuration(song.duration)
 
+
                 Glide.with(context)
                     .load(song.artUri)
                     .apply(RequestOptions().placeholder(R.drawable.nota_icon).centerCrop())
                     .into(holder.image)
+
+                val color = if (selectedSongs.contains(song.id)) {
+                    ContextCompat.getColor(context, R.color.black)
+                } else {
+                    val typedValue = TypedValue()
+                    context.theme.resolveAttribute(
+                        com.google.android.material.R.attr.colorPrimaryVariant,
+                        typedValue,
+                        true
+                    )
+                    typedValue.data
+                }
+
+                ViewCompat.setBackgroundTintList(holder.root, ColorStateList.valueOf(color))
 
                 holder.options.setOnClickListener { view ->
                     val popupMenu = PopupMenu(view.context, view)
