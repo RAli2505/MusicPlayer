@@ -81,20 +81,6 @@ class SongAdapter(
                     .apply(RequestOptions().placeholder(R.drawable.nota_icon).centerCrop())
                     .into(holder.image)
 
-                val color = if (selectedSongs.contains(song.id)) {
-                    ContextCompat.getColor(context, R.color.black)
-                } else {
-                    val typedValue = TypedValue()
-                    context.theme.resolveAttribute(
-                        com.google.android.material.R.attr.colorPrimaryVariant,
-                        typedValue,
-                        true
-                    )
-                    typedValue.data
-                }
-
-                ViewCompat.setBackgroundTintList(holder.root, ColorStateList.valueOf(color))
-
                 holder.options.setOnClickListener { view ->
                     val popupMenu = PopupMenu(view.context, view)
                     popupMenu.menuInflater.inflate(R.menu.song_options_menu, popupMenu.menu)
@@ -132,6 +118,18 @@ class SongAdapter(
                         }
                     }
                     selectionActivity -> {
+                        if (selectedSongs.contains(song.id)) {
+                            holder.root.setBackgroundColor(ContextCompat.getColor(context, R.color.black))
+                        } else {
+                            selectedSongs.remove(song.id)
+                            val typedValue = TypedValue()
+                            context.theme.resolveAttribute(
+                                com.google.android.material.R.attr.colorPrimaryVariant,  // или R.attr.colorPrimaryVariant
+                                typedValue,
+                                true
+                            )
+                            holder.root.setBackgroundColor(typedValue.data)
+                        }
                         holder.root.setOnClickListener {
                             if (addSong(song)) {
                                 selectedSongs.add(song.id)
