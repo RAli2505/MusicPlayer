@@ -60,12 +60,6 @@
 |--------------|---------------|
 |![image](https://github.com/user-attachments/assets/990f9b9c-5fc6-465f-93ac-b64aca8418dc)| ![WhatsApp Image 2025-04-15 at 15 30 48](https://github.com/user-attachments/assets/4b4c2391-4f0b-442f-aa3f-4b477a060463)
 
----
-
-## 📦 Installation
-
-```bash
-git clone https://github.com/your-username/MusicPlayer.git
 
 
 
