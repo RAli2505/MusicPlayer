@@ -7,6 +7,19 @@
     android:background="?attr/themeColor"
     tools:context=".AuditionHistoryActivity">
 
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:layout_marginEnd="10dp"
+        android:contentDescription="@string/audition_history"
+        android:gravity="center"
+        android:text="@string/audition_history"
+        android:textColor="?attr/colorSecondary"
+        android:textSize="25sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/auditionHistoryRW"

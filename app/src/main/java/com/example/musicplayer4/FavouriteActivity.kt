@@ -34,7 +34,6 @@ class FavouriteActivity : AppCompatActivity() {
 
         favouritesChanged = false
 
-        if (favouriteSongs.size < 1) binding.shuffleBtnFA.visibility = View.INVISIBLE
 
         if (favouriteSongs.isNotEmpty()) binding.instructionFV.visibility = View.GONE
 
