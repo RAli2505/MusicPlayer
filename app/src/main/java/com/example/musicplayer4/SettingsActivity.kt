@@ -2,7 +2,7 @@ package com.example.musicplayer4
 
 import android.content.Context
 import android.content.res.Configuration
-import android.graphics.Color
+import android.view.View
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import com.example.musicplayer4.databinding.ActivitySettingsBinding
@@ -32,17 +32,53 @@ class SettingsActivity : AppCompatActivity() {
         setTheme(MainActivity.currentTheme[MainActivity.colorIndex])
         binding = ActivitySettingsBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        supportActionBar?.title = "Settings"
-        when(MainActivity.colorIndex){
-            0 -> binding.coolPinkTheme.setBackgroundColor(Color.YELLOW)
-            1 -> binding.coolBlueTheme.setBackgroundColor(Color.YELLOW)
-        }
+
+        binding.backBtnSettings.setOnClickListener { finish() }
+
+        // Highlight active theme card
+        updateThemeIndicator()
+
         binding.coolPinkTheme.setOnClickListener { saveTheme(0) }
         binding.coolBlueTheme.setOnClickListener { saveTheme(1) }
-        // Обработчики смены языка
+
+        // Language buttons
+        updateLanguageIndicator()
         binding.btnEnglish.setOnClickListener { switchLanguage("en") }
         binding.btnRussian.setOnClickListener { switchLanguage("ru") }
     }
+
+    private fun updateThemeIndicator() {
+        when(MainActivity.colorIndex) {
+            0 -> {
+                binding.activeLabelPink.visibility = View.VISIBLE
+                binding.activeLabelBlue.visibility = View.GONE
+            }
+            1 -> {
+                binding.activeLabelPink.visibility = View.GONE
+                binding.activeLabelBlue.visibility = View.VISIBLE
+            }
+        }
+    }
+
+    private fun updateLanguageIndicator() {
+        val sharedPref = getSharedPreferences("Settings", MODE_PRIVATE)
+        val currentLang = sharedPref.getString("My_Lang", "en") ?: "en"
+        when(currentLang) {
+            "en" -> {
+                binding.checkEnglish.visibility = View.VISIBLE
+                binding.radioEnglish.visibility = View.GONE
+                binding.checkRussian.visibility = View.GONE
+                binding.radioRussian.visibility = View.VISIBLE
+            }
+            "ru" -> {
+                binding.checkEnglish.visibility = View.GONE
+                binding.radioEnglish.visibility = View.VISIBLE
+                binding.checkRussian.visibility = View.VISIBLE
+                binding.radioRussian.visibility = View.GONE
+            }
+        }
+    }
+
     private fun saveTheme(index: Int){
         if(MainActivity.colorIndex != index){
             val editor = getSharedPreferences("THEMES", MODE_PRIVATE).edit()
@@ -69,9 +105,7 @@ class SettingsActivity : AppCompatActivity() {
         sharedPref.putString("My_Lang", lang)
         sharedPref.apply()
 
-        setLocale(this,lang) // Применяем новый язык
-        recreate() // Перезапускаем активность для обновления UI
+        setLocale(this, lang)
+        recreate()
     }
-
-
 }

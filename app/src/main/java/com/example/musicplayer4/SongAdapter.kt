@@ -44,9 +44,9 @@ class SongAdapter(
         val title: TextView = binding.songNameMV
         val artist: TextView = binding.songArtistMV
         val image: ImageView = binding.imageMV
-        val duration: TextView = binding.songDuration
         val root: View = binding.root
-        val options:ImageView = binding.icMoreVertical
+        val options: ImageView = binding.icMoreVertical
+        val favourite: ImageView = binding.favouriteBtnMV
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
@@ -72,8 +72,7 @@ class SongAdapter(
             is SongHolder -> {
                 val song = (musicList[position] as ListItem.Song).music
                 holder.title.text = song.title
-                holder.artist.text = song.artist
-                holder.duration.text = formatDuration(song.duration)
+                holder.artist.text = "${song.artist} • ${song.album}"
 
 
                 Glide.with(context)

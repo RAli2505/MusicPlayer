@@ -147,7 +147,7 @@ class MusicService : Service() {
             mediaPlayer?.setDataSource(PlayerActivity.musicListPA[PlayerActivity.songPosition].path)
             mediaPlayer?.prepare()
 
-            PlayerActivity.binding.playPauseBtnPA.setIconResource(R.drawable.pause_icon)
+            PlayerActivity.binding.playPauseBtnPA.setImageResource(R.drawable.pause_icon)
             showNotification(R.drawable.pause_icon)
             PlayerActivity.binding.tvSeekBarStart.text =
                 formatDuration(mediaPlayer!!.currentPosition.toLong())
@@ -212,7 +212,7 @@ class MusicService : Service() {
 
     private fun playMusic(){
         //play music
-        PlayerActivity.binding.playPauseBtnPA.setIconResource(R.drawable.pause_icon)
+        PlayerActivity.binding.playPauseBtnPA.setImageResource(R.drawable.pause_icon)
         PlayerActivity.isPlaying = true
         mediaPlayer?.start()
         showNotification(R.drawable.pause_icon)
@@ -220,7 +220,7 @@ class MusicService : Service() {
 
     private fun pauseMusic(){
         //pause music
-        PlayerActivity.binding.playPauseBtnPA.setIconResource(R.drawable.play_icon)
+        PlayerActivity.binding.playPauseBtnPA.setImageResource(R.drawable.play_icon)
         PlayerActivity.isPlaying = false
         mediaPlayer!!.pause()
         showNotification(R.drawable.play_icon)

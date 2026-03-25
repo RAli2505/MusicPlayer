@@ -3,10 +3,6 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
     <color name="cool_green">#64DD17</color>
-    <color name="black_app">#2D3033</color>
-    <color name="brown_app">#AA4B41</color>
-    <color name="white_app">#D4DDE1</color>
-
     <color name="purple_200">#FFBB86FC</color>
     <color name="purple_500">#FF6200EE</color>
     <color name="purple_700">#FF3700B3</color>
@@ -15,6 +11,47 @@
     <color name="cool_pink">#F50057</color>
     <color name="yellow">#FFD600</color>
     <color name="cool_blue">#0091EA</color>
+
+    <!-- Legacy (keep for coolBlue theme) -->
+    <color name="black_app">#2D3033</color>
+    <color name="brown_app">#AA4B41</color>
+    <color name="white_app">#D4DDE1</color>
     <color name="blue_app">#1995AD</color>
     <color name="light_blue_app">#A1D6E2</color>
+
+    <!-- Cool Pink Theme - Material 3 palette -->
+    <color name="cp_surface">#111416</color>
+    <color name="cp_surface_container">#1D2023</color>
+    <color name="cp_surface_container_low">#191C1F</color>
+    <color name="cp_surface_container_high">#272A2D</color>
+    <color name="cp_surface_container_highest">#323538</color>
+    <color name="cp_on_surface">#E1E2E6</color>
+    <color name="cp_on_surface_variant">#DCC0BD</color>
+    <color name="cp_primary">#FFB4AA</color>
+    <color name="cp_on_primary">#60140F</color>
+    <color name="cp_primary_container">#AA4B41</color>
+    <color name="cp_on_primary_container">#FFE2DF</color>
+    <color name="cp_secondary">#BFC8CC</color>
+    <color name="cp_secondary_fixed_dim">#BFC8CC</color>
+    <color name="cp_secondary_container">#3F484C</color>
+    <color name="cp_outline_variant">#564240</color>
+    <color name="cp_error">#FFB4AB</color>
+    <color name="cp_inverse_primary">#9D4138</color>
+
+    <!-- Cool Blue Theme - Material 3 palette -->
+    <color name="cb_surface">#A1D6E2</color>
+    <color name="cb_surface_container">#FFFFFF</color>
+    <color name="cb_surface_container_low">#FFFFFF</color>
+    <color name="cb_surface_container_high">#FFFFFF</color>
+    <color name="cb_surface_container_highest">#F1F8F9</color>
+    <color name="cb_on_surface">#051E23</color>
+    <color name="cb_on_surface_variant">#4A6267</color>
+    <color name="cb_primary">#1995AD</color>
+    <color name="cb_on_primary">#FFFFFF</color>
+    <color name="cb_primary_container">#1995AD</color>
+    <color name="cb_on_primary_container">#FFFFFF</color>
+    <color name="cb_secondary">#52767D</color>
+    <color name="cb_secondary_container">#D6EDF2</color>
+    <color name="cb_secondary_text">#52767D</color>
+    <color name="cb_outline_variant">#C0D8DD</color>
 </resources>

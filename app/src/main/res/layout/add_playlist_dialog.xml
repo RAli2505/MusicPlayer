@@ -1,27 +1,145 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:orientation="vertical">
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="?attr/surfaceContainerHigh"
+    android:paddingHorizontal="24dp"
+    android:paddingTop="28dp"
+    android:paddingBottom="8dp">
 
-    <com.google.android.material.textfield.TextInputLayout
+    <!-- Header -->
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        app:boxStrokeColor="@color/black"
-        android:layout_marginHorizontal="16dp"
-        android:layout_marginTop="10dp"
-        app:startIconDrawable="@drawable/playlist_icon"
-        app:startIconTint="@color/black"
-        android:hint="@string/playlist_name"
-        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
-        <com.google.android.material.textfield.TextInputEditText
-            android:id="@+id/playlistName"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/create_new"
+            android:textColor="?attr/primaryContainerColor"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:fontFamily="sans-serif-black"
+            android:letterSpacing="-0.03" />
+
+        <ImageButton
+            android:id="@+id/closeBtnDialog"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:padding="6dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/close_icon"
+            app:tint="?attr/primaryContainerColor"
+            android:contentDescription="@string/cancel" />
+
+    </LinearLayout>
+
+    <!-- Input Section -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:layout_marginTop="24dp">
+
+        <!-- Label -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:layout_marginBottom="8dp"
+            android:text="@string/playlist_name"
+            android:textColor="?attr/primaryContainerColor"
+            android:textSize="11sp"
+            android:textStyle="bold"
+            android:letterSpacing="0.15"
+            android:textAllCaps="true" />
+
+        <!-- Text Input -->
+        <com.google.android.material.textfield.TextInputLayout
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:singleLine="true"
-            android:inputType="text"
-            android:maxLength="40"/>
-    </com.google.android.material.textfield.TextInputLayout>
+            android:layout_height="wrap_content"
+            app:boxBackgroundMode="outline"
+            app:boxBackgroundColor="?attr/themeColor"
+            app:boxStrokeColor="?attr/outlineVariant"
+            app:boxStrokeWidth="1dp"
+            app:boxCornerRadiusTopStart="12dp"
+            app:boxCornerRadiusTopEnd="12dp"
+            app:boxCornerRadiusBottomStart="12dp"
+            app:boxCornerRadiusBottomEnd="12dp"
+            app:hintEnabled="false"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/playlistName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:singleLine="true"
+                android:inputType="text"
+                android:maxLength="40"
+                android:hint="Enter playlist name..."
+                android:textColor="?attr/onSurface"
+                android:textColorHint="?attr/secondaryText"
+                android:textSize="15sp"
+                android:paddingVertical="14dp"
+                android:paddingHorizontal="16dp"
+                android:background="@android:color/transparent" />
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+    </LinearLayout>
+
+    <!-- Action Buttons -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="end"
+        android:layout_marginTop="28dp"
+        android:layout_marginBottom="12dp">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/cancelBtnDialog"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="wrap_content"
+            android:layout_height="44dp"
+            android:text="@string/cancel"
+            android:textColor="?attr/primaryContainerColor"
+            android:textAllCaps="false"
+            android:textStyle="bold"
+            android:textSize="13sp"
+            app:strokeColor="?attr/outlineVariant"
+            app:strokeWidth="1dp"
+            app:cornerRadius="22dp"
+            android:paddingHorizontal="20dp"
+            android:layout_marginEnd="12dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/createBtnDialog"
+            android:layout_width="wrap_content"
+            android:layout_height="44dp"
+            android:text="@string/create_new"
+            android:textColor="?attr/onPrimaryContainer"
+            android:textAllCaps="false"
+            android:textStyle="bold"
+            android:textSize="13sp"
+            app:backgroundTint="?attr/primaryContainerColor"
+            app:cornerRadius="22dp"
+            android:paddingHorizontal="24dp" />
+
+    </LinearLayout>
+
+    <!-- Bottom Accent Bar -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="4dp"
+        android:layout_marginHorizontal="40dp"
+        android:layout_marginTop="4dp"
+        android:background="?attr/primaryContainerColor"
+        android:alpha="0.3" />
 
 </LinearLayout>

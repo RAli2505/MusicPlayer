@@ -4,7 +4,6 @@ import android.content.Intent
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.view.View
-import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.musicplayer4.databinding.ActivityFavouriteBinding
 
@@ -34,9 +33,13 @@ class FavouriteActivity : AppCompatActivity() {
 
         favouritesChanged = false
 
-
+        updateTrackCount()
         if (favouriteSongs.isNotEmpty()) binding.instructionFV.visibility = View.GONE
 
+    }
+
+    private fun updateTrackCount() {
+        binding.trackCountFA.text = favouriteSongs.size.toString() + " Tracks"
     }
 
     override fun onResume() {

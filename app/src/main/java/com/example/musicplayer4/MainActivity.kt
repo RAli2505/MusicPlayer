@@ -2,21 +2,22 @@ package com.example.musicplayer4
 
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.content.res.ColorStateList
 import android.content.res.Configuration
 import android.net.Uri
 import android.os.Build
-import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.provider.MediaStore
+import android.util.TypedValue
 import android.view.Menu
 import android.view.MenuItem
 import android.widget.Toast
-import androidx.appcompat.app.ActionBarDrawerToggle
-import androidx.appcompat.widget.PopupMenu
+import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.ActivityCompat
 import androidx.core.view.GravityCompat
 import androidx.fragment.app.Fragment
 import com.example.musicplayer4.databinding.ActivityMainBinding
+import com.google.android.material.button.MaterialButton
 import com.google.gson.GsonBuilder
 import com.google.gson.reflect.TypeToken
 import java.io.File
@@ -45,10 +46,13 @@ class MainActivity : AppCompatActivity(){
         setTheme(currentTheme[colorIndex])
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        // Загрузка начального фрагмента
+
+        // Load initial fragment
         if (savedInstanceState == null) {
             replaceFragment(AlphabetFragment())
         }
+
+        // Menu icon -> drawer
         binding.menuIcon.setOnClickListener {
             if (binding.drawerLayout.isDrawerOpen(GravityCompat.START)) {
                 binding.drawerLayout.closeDrawer(GravityCompat.START)
@@ -57,9 +61,10 @@ class MainActivity : AppCompatActivity(){
             }
         }
 
-        //checking for dark theme
-        if(colorIndex== 4 &&  resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_NO)
+        // Dark theme warning
+        if(colorIndex == 4 && resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_NO)
             Toast.makeText(this, "Black Theme Works Best in Dark Mode!!", Toast.LENGTH_LONG).show()
+
         MusicListMA = getAllAudio()
 
         FavouriteActivity.favouriteSongs = ArrayList()
@@ -76,6 +81,8 @@ class MainActivity : AppCompatActivity(){
             val dataPlaylist: MusicPlaylist = GsonBuilder().create().fromJson(jsonStringPlaylist, MusicPlaylist::class.java)
             PlaylistActivity.songPlaylist = dataPlaylist
         }
+
+        // Navigation drawer
         binding.navView.setNavigationItemSelectedListener{
             when(it.itemId)
             {
@@ -84,33 +91,54 @@ class MainActivity : AppCompatActivity(){
                 R.id.ic_audition_history -> startActivity(Intent(this@MainActivity, AuditionHistoryActivity::class.java))
                 R.id.ic_favourite -> startActivity(Intent(this@MainActivity, FavouriteActivity::class.java))
             }
+            binding.drawerLayout.closeDrawer(GravityCompat.START)
             true
         }
-        binding.imageViewAlphabet.setOnClickListener { view ->
-            val popupMenu = PopupMenu(this, view)
-            popupMenu.menuInflater.inflate(R.menu.list_buttons, popupMenu.menu)
 
-            popupMenu.setOnMenuItemClickListener { item ->
-                when (item.itemId) {
-                    R.id.menu_alphabet -> {
-                        replaceFragment(AlphabetFragment())
-                        true
-                    }
-                    R.id.menu_genre -> {
-                        replaceFragment(GenreFragment())
-                        true
-                    }
-                    R.id.menu_date -> {
-                        replaceFragment(DateFragment())
-                        true
-                    }
-                    else -> false
+        // Filter chips
+        setupChips()
+    }
+
+    private fun setupChips() {
+        val chips = listOf(binding.chipAlphabetical, binding.chipGenre, binding.chipDate)
+
+        fun selectChip(selected: MaterialButton) {
+            val activeBgColor = resolveThemeColor(R.attr.primaryContainerColor)
+            val activeTxtColor = resolveThemeColor(R.attr.onPrimaryContainer)
+            val inactiveBgColor = resolveThemeColor(R.attr.surfaceContainerHigh)
+            val inactiveTxtColor = resolveThemeColor(R.attr.secondaryText)
+
+            chips.forEach { chip ->
+                if (chip == selected) {
+                    chip.backgroundTintList = ColorStateList.valueOf(activeBgColor)
+                    chip.setTextColor(activeTxtColor)
+                } else {
+                    chip.backgroundTintList = ColorStateList.valueOf(inactiveBgColor)
+                    chip.setTextColor(inactiveTxtColor)
                 }
             }
+        }
 
-            popupMenu.show()
+        binding.chipAlphabetical.setOnClickListener {
+            selectChip(binding.chipAlphabetical)
+            replaceFragment(AlphabetFragment())
+        }
+        binding.chipGenre.setOnClickListener {
+            selectChip(binding.chipGenre)
+            replaceFragment(GenreFragment())
+        }
+        binding.chipDate.setOnClickListener {
+            selectChip(binding.chipDate)
+            replaceFragment(DateFragment())
         }
     }
+
+    private fun resolveThemeColor(attrId: Int): Int {
+        val typedValue = TypedValue()
+        theme.resolveAttribute(attrId, typedValue, true)
+        return typedValue.data
+    }
+
     private fun requestRuntimePermission() :Boolean{
         if(Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU){
             if(ActivityCompat.checkSelfPermission(this, android.Manifest.permission.READ_EXTERNAL_STORAGE)
@@ -119,13 +147,13 @@ class MainActivity : AppCompatActivity(){
                 return false
             }
         }else{
-            //android 13 or Higher permission request
             if(ActivityCompat.checkSelfPermission(this, android.Manifest.permission.READ_MEDIA_AUDIO)
                 != PackageManager.PERMISSION_GRANTED) {
                 ActivityCompat.requestPermissions(this, arrayOf(android.Manifest.permission.READ_MEDIA_AUDIO), 13)
                 return false
             }
         }
+
         return true
     }
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
@@ -133,7 +161,6 @@ class MainActivity : AppCompatActivity(){
         if(requestCode == 13){
             if(grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED){
                 Toast.makeText(this, "Permission Granted", Toast.LENGTH_SHORT).show()
-
             }
             else ActivityCompat.requestPermissions(this, arrayOf(android.Manifest.permission.WRITE_EXTERNAL_STORAGE), 13)
         }
@@ -141,7 +168,6 @@ class MainActivity : AppCompatActivity(){
     private fun getAllAudio(): ArrayList<Music> {
         val tempList = ArrayList<Music>()
 
-        // Filter Only Music or Audio Files
         val selection = "${MediaStore.Audio.Media.IS_MUSIC} != 0 AND ${MediaStore.Audio.Media.MIME_TYPE} LIKE 'audio/%'"
 
         val projection = mutableListOf(
@@ -155,7 +181,6 @@ class MainActivity : AppCompatActivity(){
             MediaStore.Audio.Media.ALBUM_ID
         )
 
-        // Добавляем GENRE, только если версия API выше 24
         if (Build.VERSION.SDK_INT > Build.VERSION_CODES.Q) {
             projection.add(MediaStore.Audio.Media.GENRE)
         }
@@ -217,7 +242,6 @@ class MainActivity : AppCompatActivity(){
 
     override fun onResume() {
         super.onResume()
-        //for storing favourites data using shared preferences
         val editor = getSharedPreferences("FAVOURITES", MODE_PRIVATE).edit()
         val jsonString = GsonBuilder().create().toJson(FavouriteActivity.favouriteSongs)
         editor.putString("FavouriteSongs", jsonString)

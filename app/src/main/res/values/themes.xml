@@ -1,69 +1,112 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <style name="splash_screen" parent="Theme.MaterialComponents.Light.NoActionBar">
         <item name="android:forceDarkAllowed" tools:targetApi="q">false</item>
-
     </style>
 
     <attr name="themeColor" format="color"/>
-
-    <!--    Background as well as text color for alert dialog buttons-->
     <attr name="dialogTextColor" format="color"/>
     <attr name="dialogBtnBackground" format="color"/>
 
-    //Theme for Activities
+    <!-- New theme attrs for design -->
+    <attr name="surfaceContainer" format="color"/>
+    <attr name="surfaceContainerHigh" format="color"/>
+    <attr name="surfaceContainerHighest" format="color"/>
+    <attr name="onSurface" format="color"/>
+    <attr name="onSurfaceVariant" format="color"/>
+    <attr name="primaryAccent" format="color"/>
+    <attr name="onPrimaryAccent" format="color"/>
+    <attr name="primaryContainerColor" format="color"/>
+    <attr name="onPrimaryContainer" format="color"/>
+    <attr name="secondaryText" format="color"/>
+    <attr name="outlineVariant" format="color"/>
+    <attr name="heroGradient" format="reference"/>
+
+    <!-- Cool Pink Theme (new dark design) -->
     <style name="coolPink" parent="Theme.MaterialComponents.Light.NoActionBar">
-        <item name="themeColor">@color/black_app</item>
-        <item name="colorPrimary">@color/white_app</item>
-        <item name="colorPrimaryVariant">@color/brown_app</item>
-        <item name="colorOnPrimary">@color/white_app</item>
-        <item name="colorSecondary">@color/white_app</item>
+        <item name="themeColor">@color/cp_surface</item>
+        <item name="colorPrimary">@color/cp_primary</item>
+        <item name="colorPrimaryVariant">@color/cp_primary_container</item>
+        <item name="colorOnPrimary">@color/cp_on_primary</item>
+        <item name="colorSecondary">@color/cp_secondary</item>
         <item name="colorSecondaryVariant">@color/teal_700</item>
         <item name="colorOnSecondary">@color/black</item>
-        <item name="android:statusBarColor">?attr/themeColor</item>
-        <item name="dialogBtnBackground">?attr/themeColor</item>
-        <item name="dialogTextColor">@color/brown_app</item>
+        <item name="android:statusBarColor">@color/cp_surface</item>
+        <item name="android:navigationBarColor">@color/cp_surface</item>
+        <item name="dialogBtnBackground">@color/cp_surface_container</item>
+        <item name="dialogTextColor">@color/cp_primary</item>
+
+        <item name="surfaceContainer">@color/cp_surface_container</item>
+        <item name="surfaceContainerHigh">@color/cp_surface_container_high</item>
+        <item name="surfaceContainerHighest">@color/cp_surface_container_highest</item>
+        <item name="onSurface">@color/cp_on_surface</item>
+        <item name="onSurfaceVariant">@color/cp_on_surface_variant</item>
+        <item name="primaryAccent">@color/cp_primary</item>
+        <item name="onPrimaryAccent">@color/cp_on_primary</item>
+        <item name="primaryContainerColor">@color/cp_primary_container</item>
+        <item name="onPrimaryContainer">@color/cp_on_primary_container</item>
+        <item name="secondaryText">@color/cp_secondary_fixed_dim</item>
+        <item name="outlineVariant">@color/cp_outline_variant</item>
+        <item name="heroGradient">@drawable/gradient_hero_overlay</item>
+
         <item name="android:forceDarkAllowed" tools:targetApi="q">false</item>
     </style>
+
+    <!-- Cool Blue Theme (Material 3 light) -->
     <style name="coolBlue" parent="Theme.MaterialComponents.Light.NoActionBar">
-        <item name="themeColor">@color/light_blue_app</item>
-        <item name="colorPrimary">@color/blue_app</item>
-        <item name="colorPrimaryVariant">@color/white</item>
-        <item name="colorOnPrimary">@color/blue_app</item>
-        <item name="colorSecondary">@color/white</item>
-        <item name="colorSecondaryVariant">@color/teal_700</item>
-        <item name="colorOnSecondary">@color/black</item>
-        <item name="android:statusBarColor" >?attr/themeColor</item>
-        <item name="dialogBtnBackground">?attr/themeColor</item>
-        <item name="dialogTextColor">@color/white</item>
+        <item name="themeColor">@color/cb_surface</item>
+        <item name="colorPrimary">@color/cb_primary</item>
+        <item name="colorPrimaryVariant">@color/cb_primary_container</item>
+        <item name="colorOnPrimary">@color/cb_on_primary</item>
+        <item name="colorSecondary">@color/cb_secondary</item>
+        <item name="colorSecondaryVariant">@color/cb_secondary</item>
+        <item name="colorOnSecondary">@color/cb_on_primary</item>
+        <item name="android:statusBarColor">@color/cb_surface</item>
+        <item name="android:navigationBarColor">@color/cb_surface</item>
+        <item name="dialogBtnBackground">@color/cb_surface_container</item>
+        <item name="dialogTextColor">@color/cb_primary</item>
+
+        <item name="surfaceContainer">@color/cb_surface_container</item>
+        <item name="surfaceContainerHigh">@color/cb_surface_container_high</item>
+        <item name="surfaceContainerHighest">@color/cb_surface_container_highest</item>
+        <item name="onSurface">@color/cb_on_surface</item>
+        <item name="onSurfaceVariant">@color/cb_on_surface_variant</item>
+        <item name="primaryAccent">@color/cb_primary</item>
+        <item name="onPrimaryAccent">@color/cb_on_primary</item>
+        <item name="primaryContainerColor">@color/cb_primary_container</item>
+        <item name="onPrimaryContainer">@color/cb_on_primary_container</item>
+        <item name="secondaryText">@color/cb_secondary_text</item>
+        <item name="outlineVariant">@color/cb_outline_variant</item>
+        <item name="heroGradient">@drawable/gradient_hero_light</item>
+
         <item name="android:forceDarkAllowed" tools:targetApi="q">false</item>
     </style>
 
-
-    //Theme for Navigation Drawer
+    <!-- Nav Drawer Themes -->
     <style name="coolPinkNav" parent="Theme.MaterialComponents.Light.DarkActionBar">
-        <item name="themeColor">@color/black_app</item>
-        <item name="colorPrimary">@color/black_app</item>
-        <item name="colorPrimaryVariant">@color/brown_app</item>
-        <item name="colorOnPrimary">@color/white_app</item>
+        <item name="themeColor">@color/cp_surface</item>
+        <item name="colorPrimary">@color/cp_surface</item>
+        <item name="colorPrimaryVariant">@color/cp_primary_container</item>
+        <item name="colorOnPrimary">@color/cp_on_surface</item>
         <item name="colorSecondary">@color/white</item>
         <item name="colorSecondaryVariant">@color/teal_700</item>
-        <item name="colorOnSecondary">@color/white_app</item>
-        <item name="android:statusBarColor" >?attr/themeColor</item>
-        <item name="dialogBtnBackground">?attr/colorPrimary</item>
-        <item name="dialogTextColor">@color/brown_app</item>
+        <item name="colorOnSecondary">@color/cp_on_surface</item>
+        <item name="android:statusBarColor">@color/cp_surface</item>
+        <item name="dialogBtnBackground">@color/cp_surface_container</item>
+        <item name="dialogTextColor">@color/cp_primary</item>
         <item name="android:forceDarkAllowed" tools:targetApi="q">false</item>
     </style>
     <style name="coolBlueNav" parent="Theme.MaterialComponents.Light.DarkActionBar">
-        <item name="themeColor">@color/light_blue_app</item>
-        <item name="colorPrimary">@color/light_blue_app</item>
-        <item name="colorPrimaryVariant">@color/white</item>
-        <item name="colorOnPrimary">@color/blue_app</item>
-        <item name="colorSecondary">@color/white</item>
-        <item name="colorSecondaryVariant">@color/teal_700</item>
-        <item name="colorOnSecondary">@color/black</item>
-        <item name="android:statusBarColor" >?attr/themeColor</item>
-        <item name="dialogBtnBackground">?attr/themeColor</item>
-        <item name="dialogTextColor">@color/white</item>
+        <item name="themeColor">@color/cb_surface</item>
+        <item name="colorPrimary">@color/cb_surface</item>
+        <item name="colorPrimaryVariant">@color/cb_primary_container</item>
+        <item name="colorOnPrimary">@color/cb_on_surface</item>
+        <item name="colorSecondary">@color/cb_secondary_container</item>
+        <item name="colorSecondaryVariant">@color/cb_secondary</item>
+        <item name="colorOnSecondary">@color/cb_on_surface</item>
+        <item name="android:statusBarColor">@color/cb_surface</item>
+        <item name="android:navigationBarColor">@color/cb_surface</item>
+        <item name="dialogBtnBackground">@color/cb_surface_container</item>
+        <item name="dialogTextColor">@color/cb_primary</item>
         <item name="android:forceDarkAllowed" tools:targetApi="q">false</item>
     </style>
 

@@ -46,8 +46,8 @@ class PlayerActivity : AppCompatActivity(),ServiceConnection, MediaPlayer.OnComp
                 binding.tvSeekBarEnd.text = formatDuration(musicService!!.mediaPlayer!!.duration.toLong())
                 binding.seekBarPA.progress = musicService!!.mediaPlayer!!.currentPosition
                 binding.seekBarPA.max = musicService!!.mediaPlayer!!.duration
-                if(isPlaying) binding.playPauseBtnPA.setIconResource(R.drawable.pause_icon)
-                else binding.playPauseBtnPA.setIconResource(R.drawable.play_icon)
+                if(isPlaying) binding.playPauseBtnPA.setImageResource(R.drawable.pause_icon)
+                else binding.playPauseBtnPA.setImageResource(R.drawable.play_icon)
             }
             "MusicAdapter" -> {
                 musicListPA = ArrayList()
@@ -132,14 +132,14 @@ class PlayerActivity : AppCompatActivity(),ServiceConnection, MediaPlayer.OnComp
             return
     }
     private fun playMusic() {
-        binding.playPauseBtnPA.setIconResource(R.drawable.pause_icon)
+        binding.playPauseBtnPA.setImageResource(R.drawable.pause_icon)
         musicService!!.showNotification(R.drawable.pause_icon)
         isPlaying = true
         musicService!!.mediaPlayer!!.start()
     }
 
     private fun pauseMusic() {
-        binding.playPauseBtnPA.setIconResource(R.drawable.play_icon)
+        binding.playPauseBtnPA.setImageResource(R.drawable.play_icon)
         musicService!!.showNotification(R.drawable.play_icon)
         isPlaying = false
         musicService!!.mediaPlayer!!.pause()
@@ -152,6 +152,7 @@ class PlayerActivity : AppCompatActivity(),ServiceConnection, MediaPlayer.OnComp
             .apply(RequestOptions().placeholder(R.drawable.nota_icon).centerCrop())
             .into(binding.songImgPA)
         binding.songNamePA.text = musicListPA[songPosition].title
+        binding.songArtistPA.text = musicListPA[songPosition].artist
         if(isFavourite) binding.favouriteBtnPA.setImageResource(R.drawable.favourite_icon)
         else binding.favouriteBtnPA.setImageResource(R.drawable.favourite_empty_icon)
     }
@@ -164,7 +165,7 @@ class PlayerActivity : AppCompatActivity(),ServiceConnection, MediaPlayer.OnComp
             musicService!!.mediaPlayer!!.prepare()
             musicService!!.mediaPlayer!!.start()
             isPlaying = true
-            binding.playPauseBtnPA.setIconResource(R.drawable.pause_icon)
+            binding.playPauseBtnPA.setImageResource(R.drawable.pause_icon)
             musicService!!.showNotification(R.drawable.pause_icon)
             binding.tvSeekBarStart.text = formatDuration(musicService!!.mediaPlayer!!.currentPosition.toLong())
             binding.tvSeekBarEnd.text = formatDuration(musicService!!.mediaPlayer!!.duration.toLong())

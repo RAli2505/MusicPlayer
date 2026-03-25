@@ -1,192 +1,305 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    tools:context=".PlayerActivity"
-    android:orientation="vertical"
     android:background="?attr/themeColor"
-    android:gravity="center">
+    tools:context=".PlayerActivity">
 
-    <!--    First Row-->
-    <androidx.constraintlayout.widget.ConstraintLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center">
+    <!-- Ambient glow background (top-left) -->
+    <View
+        android:layout_width="300dp"
+        android:layout_height="300dp"
+        android:layout_gravity="top|start"
+        android:layout_marginStart="-50dp"
+        android:layout_marginTop="-50dp"
+        android:alpha="0.15"
+        android:background="@drawable/gradient_glow_primary" />
 
-        <!-- Back Button -->
-        <ImageButton
-            android:id="@+id/backBtnPA"
-            android:layout_width="50dp"
-            android:layout_height="50dp"
-            android:layout_marginStart="10dp"
-            android:background="?attr/selectableItemBackground"
-            android:contentDescription="@string/back_btn"
-            android:padding="10dp"
-            android:src="@drawable/back_icon"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            app:tint="?attr/colorSecondary" />
-
-        <!-- Favourite Button -->
-        <ImageButton
-            android:id="@+id/favouriteBtnPA"
-            android:layout_width="50dp"
-            android:layout_height="50dp"
-            android:background="?attr/selectableItemBackground"
-            android:contentDescription="@string/favourites_btn"
-            android:src="@drawable/favourite_empty_icon"
-            app:tint="@android:color/holo_red_dark"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            android:layout_marginEnd="10dp"/>
-    </androidx.constraintlayout.widget.ConstraintLayout>
-
-
-    <!--    Current Song Image-->
-    <com.google.android.material.imageview.ShapeableImageView
-        android:id="@+id/songImgPA"
+    <!-- Ambient glow background (bottom-right) -->
+    <View
         android:layout_width="250dp"
         android:layout_height="250dp"
-        android:layout_margin="10dp"
-        android:padding="5dp"
-        android:src="@drawable/nota_icon"
-        app:shapeAppearanceOverlay="@style/curved"
-        app:strokeColor="?attr/colorPrimaryVariant"
-        app:strokeWidth="5dp" />
+        android:layout_gravity="bottom|end"
+        android:layout_marginEnd="-50dp"
+        android:layout_marginBottom="-50dp"
+        android:alpha="0.1"
+        android:background="@drawable/gradient_glow_secondary" />
 
-    <!--    Current Song Name-->
-    <TextView
-        android:id="@+id/songNamePA"
+    <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginHorizontal="20dp"
-        android:text="@string/song_name"
-        android:textSize="18sp"
-        android:textColor="?attr/colorSecondary"
-        android:gravity="center"
-        android:layout_weight="1"
-        android:textIsSelectable="true" />
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        android:scrollbars="none">
 
-    <!--    Floating Buttons for Previous, Pause & Next-->
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:layout_margin="10dp"
-        android:gravity="center"
-        android:layout_weight="1">
-
-        <!--        Previous Button-->
-        <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
-            android:id="@+id/previousBtnPA"
-            android:layout_width="wrap_content"
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:backgroundTint="?attr/colorPrimaryVariant"
-            app:icon="@drawable/previous_icon"
-            app:iconSize="40dp"
-            app:iconTint="?attr/colorPrimary" />
+            android:paddingTop="16dp"
+            android:paddingBottom="32dp">
 
-        <!--        Play & Pause Button-->
-        <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
-            android:id="@+id/playPauseBtnPA"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginHorizontal="25dp"
-            android:backgroundTint="?attr/colorPrimaryVariant"
-            app:icon="@drawable/pause_icon"
-            app:iconSize="50dp"
-            app:iconTint="?attr/colorPrimary"
-            app:shapeAppearanceOverlay="@style/curved" />
+            <!-- Top Row: Back + Favourite -->
+            <ImageButton
+                android:id="@+id/backBtnPA"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_marginStart="12dp"
+                android:layout_marginTop="8dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/back_btn"
+                android:padding="12dp"
+                android:src="@drawable/back_icon"
+                app:tint="?attr/onSurface"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
 
-        <!--        Next Button-->
-        <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
-            android:id="@+id/nextBtnPA"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            app:backgroundTint="?attr/colorPrimaryVariant"
-            app:icon="@drawable/next_icon"
-            app:iconSize="40dp"
-            app:iconTint="?attr/colorPrimary" />
+            <ImageButton
+                android:id="@+id/favouriteBtnPA"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_marginEnd="12dp"
+                android:layout_marginTop="8dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/favourites_btn"
+                android:padding="12dp"
+                android:src="@drawable/favourite_empty_icon"
+                app:tint="?attr/primaryAccent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
 
-    </LinearLayout>
+            <!-- Large Album Art -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/albumArtCard"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_marginHorizontal="40dp"
+                android:layout_marginTop="16dp"
+                app:cardCornerRadius="28dp"
+                app:cardElevation="16dp"
+                app:layout_constraintDimensionRatio="1:1"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/backBtnPA"
+                app:layout_constraintWidth_max="360dp">
 
-    <!--    Seekbar & TextViews for it-->
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="25dp"
-        android:orientation="horizontal"
-        android:layout_margin="20dp"
-        android:layout_weight="1">
+                <com.google.android.material.imageview.ShapeableImageView
+                    android:id="@+id/songImgPA"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/nota_icon" />
 
-        <TextView
-            android:id="@+id/tvSeekBarStart"
-            android:layout_width="wrap_content"
-            android:layout_height="match_parent"
-            android:textColor="?attr/colorPrimary"
-            android:textSize="15sp"
-            android:text="@string/start_tv"
-            android:gravity="center"/>
+                <!-- Subtle gradient overlay at bottom of art -->
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="80dp"
+                    android:layout_gravity="bottom"
+                    android:background="@drawable/gradient_art_overlay" />
 
-        <androidx.appcompat.widget.AppCompatSeekBar
-            android:id="@+id/seekBarPA"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            tools:ignore="NestedWeights" />
+            </com.google.android.material.card.MaterialCardView>
 
-        <TextView
-            android:id="@+id/tvSeekBarEnd"
-            android:layout_width="wrap_content"
-            android:layout_height="match_parent"
-            android:textColor="?attr/colorPrimary"
-            android:textSize="15sp"
-            android:text="@string/start_tv"
-            android:gravity="center"/>
-    </LinearLayout>
+            <!-- "Now Playing" label -->
+            <TextView
+                android:id="@+id/nowPlayingLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="28dp"
+                android:letterSpacing="0.2"
+                android:text="@string/now_playing"
+                android:textAllCaps="true"
+                android:textColor="?attr/secondaryText"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/albumArtCard" />
 
-    <!--    Last Row for Various Player Options-->
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="40dp"
-        android:orientation="horizontal"
-        android:layout_weight="1">
+            <!-- Song Name -->
+            <TextView
+                android:id="@+id/songNamePA"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="32dp"
+                android:layout_marginTop="8dp"
+                android:ellipsize="marquee"
+                android:gravity="center"
+                android:marqueeRepeatLimit="marquee_forever"
+                android:singleLine="true"
+                android:text="@string/song_name"
+                android:textColor="?attr/onSurface"
+                android:textSize="28sp"
+                android:textStyle="bold"
+                android:fontFamily="sans-serif-medium"
+                android:letterSpacing="-0.03"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/nowPlayingLabel" />
 
-        <!--        Repeat Button-->
-        <ImageButton
-            android:id="@+id/repeatBtnPA"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:background="?attr/selectableItemBackground"
-            android:contentDescription="@string/repeat_btn"
-            android:src="@drawable/repeat_icon"
-            app:tint="@color/white_app"
-            tools:ignore="NestedWeights" />
-        <ImageButton
-            android:id="@+id/shuffleBtnPA"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:background="?attr/selectableItemBackground"
-            android:contentDescription="@string/repeat_btn"
-            android:src="@drawable/shuffle_icon"
-            app:tint="@color/white_app"
-            tools:ignore="NestedWeights" />
-        <ImageButton
-            android:id="@+id/equalizerBtnPA"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:src="@drawable/equalizer_icon"
-            android:background="?attr/selectableItemBackground"
-            android:contentDescription="@string/equalizer_btn"
-            android:layout_weight="1"
-            app:tint="@color/white_app" />
+            <!-- Artist Name -->
+            <TextView
+                android:id="@+id/songArtistPA"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="32dp"
+                android:layout_marginTop="4dp"
+                android:ellipsize="end"
+                android:gravity="center"
+                android:maxLines="1"
+                android:textColor="?attr/secondaryText"
+                android:textSize="16sp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/songNamePA" />
 
+            <!-- SeekBar Section -->
+            <androidx.appcompat.widget.AppCompatSeekBar
+                android:id="@+id/seekBarPA"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="32dp"
+                android:layout_marginTop="28dp"
+                android:maxHeight="4dp"
+                android:minHeight="4dp"
+                android:progressDrawable="@drawable/seekbar_progress"
+                android:thumb="@drawable/seekbar_thumb"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/songArtistPA" />
 
-    </LinearLayout>
+            <TextView
+                android:id="@+id/tvSeekBarStart"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="32dp"
+                android:layout_marginTop="6dp"
+                android:fontFamily="monospace"
+                android:text="@string/start_tv"
+                android:textColor="?attr/secondaryText"
+                android:textSize="11sp"
+                android:letterSpacing="0.1"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/seekBarPA" />
 
-</LinearLayout>
+            <TextView
+                android:id="@+id/tvSeekBarEnd"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="32dp"
+                android:layout_marginTop="6dp"
+                android:fontFamily="monospace"
+                android:text="@string/start_tv"
+                android:textColor="?attr/secondaryText"
+                android:textSize="11sp"
+                android:letterSpacing="0.1"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/seekBarPA" />
+
+            <!-- Playback Controls -->
+            <ImageButton
+                android:id="@+id/shuffleBtnPA"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:layout_marginStart="24dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/shuffle_btn"
+                android:padding="10dp"
+                android:src="@drawable/shuffle_icon"
+                app:tint="?attr/secondaryText"
+                app:layout_constraintBottom_toBottomOf="@id/playPauseBtnPA"
+                app:layout_constraintEnd_toStartOf="@id/previousBtnPA"
+                app:layout_constraintHorizontal_chainStyle="spread"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="@id/playPauseBtnPA" />
+
+            <ImageButton
+                android:id="@+id/previousBtnPA"
+                android:layout_width="52dp"
+                android:layout_height="52dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/back_btn"
+                android:padding="10dp"
+                android:src="@drawable/previous_icon"
+                app:tint="?attr/onSurface"
+                app:layout_constraintBottom_toBottomOf="@id/playPauseBtnPA"
+                app:layout_constraintEnd_toStartOf="@id/playPauseBtnPA"
+                app:layout_constraintStart_toEndOf="@id/shuffleBtnPA"
+                app:layout_constraintTop_toTopOf="@id/playPauseBtnPA" />
+
+            <!-- Play/Pause FAB -->
+            <com.google.android.material.floatingactionbutton.FloatingActionButton
+                android:id="@+id/playPauseBtnPA"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="28dp"
+                android:backgroundTint="?attr/primaryContainerColor"
+                app:fabCustomSize="72dp"
+                app:maxImageSize="32dp"
+                app:elevation="8dp"
+                app:shapeAppearanceOverlay="@style/roundedFab"
+                app:srcCompat="@drawable/pause_icon"
+                app:tint="?attr/onPrimaryContainer"
+                app:layout_constraintEnd_toStartOf="@id/nextBtnPA"
+                app:layout_constraintStart_toEndOf="@id/previousBtnPA"
+                app:layout_constraintTop_toBottomOf="@id/tvSeekBarStart" />
+
+            <ImageButton
+                android:id="@+id/nextBtnPA"
+                android:layout_width="52dp"
+                android:layout_height="52dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/back_btn"
+                android:padding="10dp"
+                android:src="@drawable/next_icon"
+                app:tint="?attr/onSurface"
+                app:layout_constraintBottom_toBottomOf="@id/playPauseBtnPA"
+                app:layout_constraintEnd_toStartOf="@id/repeatBtnPA"
+                app:layout_constraintStart_toEndOf="@id/playPauseBtnPA"
+                app:layout_constraintTop_toTopOf="@id/playPauseBtnPA" />
+
+            <ImageButton
+                android:id="@+id/repeatBtnPA"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:layout_marginEnd="24dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/repeat_btn"
+                android:padding="10dp"
+                android:src="@drawable/repeat_icon"
+                app:tint="?attr/secondaryText"
+                app:layout_constraintBottom_toBottomOf="@id/playPauseBtnPA"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/nextBtnPA"
+                app:layout_constraintTop_toTopOf="@id/playPauseBtnPA" />
+
+            <!-- Bottom Utility Row -->
+            <LinearLayout
+                android:id="@+id/bottomUtility"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="32dp"
+                android:gravity="center"
+                android:orientation="horizontal"
+                android:paddingTop="16dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/playPauseBtnPA">
+
+                <ImageButton
+                    android:id="@+id/equalizerBtnPA"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:layout_marginHorizontal="16dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/equalizer_btn"
+                    android:padding="10dp"
+                    android:src="@drawable/equalizer_icon"
+                    app:tint="?attr/secondaryText" />
+
+            </LinearLayout>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </ScrollView>
+
+</FrameLayout>

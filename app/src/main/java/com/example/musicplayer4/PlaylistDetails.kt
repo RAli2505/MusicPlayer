@@ -89,8 +89,9 @@ class PlaylistDetails : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
         binding.playlistNamePD.text = PlaylistActivity.songPlaylist.ref[currentPlaylistPos].name
-        binding.moreInfoPD.text = "Total ${adapter.itemCount} Songs.\n\n" +
-                "Created On:\n${PlaylistActivity.songPlaylist.ref[currentPlaylistPos].createdOn}\n\n"
+        val trackCount = adapter.itemCount
+        val createdOn = PlaylistActivity.songPlaylist.ref[currentPlaylistPos].createdOn
+        binding.moreInfoPD.text = trackCount.toString() + " tracks  \u2022  Created " + createdOn
         if(adapter.itemCount > 0)
         {
             Glide.with(this)

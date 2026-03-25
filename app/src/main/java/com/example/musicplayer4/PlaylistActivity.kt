@@ -5,7 +5,7 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.widget.Toast
-import androidx.recyclerview.widget.GridLayoutManager
+import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.musicplayer4.databinding.ActivityPlaylistBinding
 import com.example.musicplayer4.databinding.AddPlaylistDialogBinding
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
@@ -27,31 +27,33 @@ class PlaylistActivity : AppCompatActivity() {
         setContentView(binding.root)
         binding.playlistRV.setHasFixedSize(true)
         binding.playlistRV.setItemViewCacheSize(13)
-        binding.playlistRV.layoutManager = GridLayoutManager(this@PlaylistActivity, 2)
+        binding.playlistRV.layoutManager = LinearLayoutManager(this@PlaylistActivity)
         adapter = PlaylistViewAdapter(this, playlistList = songPlaylist.ref)
         binding.playlistRV.adapter = adapter
         binding.backBtnPLA.setOnClickListener { finish() }
         binding.addPlaylistBtn.setOnClickListener { customAlertDialog() }
-
-        if(songPlaylist.ref.isNotEmpty()) binding.instructionPA.visibility = View.GONE
     }
     private fun customAlertDialog(){
         val customDialog = LayoutInflater.from(this@PlaylistActivity).inflate(R.layout.add_playlist_dialog, binding.root, false)
         val binder = AddPlaylistDialogBinding.bind(customDialog)
         val builder = MaterialAlertDialogBuilder(this)
-        val dialog = builder.setView(customDialog)
-            .setTitle("Playlist Details")
-            .setPositiveButton("ADD"){ dialog, _ ->
-                val playlistName = binder.playlistName.text
-                if(playlistName != null)
-                    if(playlistName.isNotEmpty())
-                    {
-                        addPlaylist(playlistName.toString())
-                    }
-                dialog.dismiss()
-            }.create()
-        dialog.show()
+        builder.setView(customDialog)
+        builder.setBackgroundInsetStart(32)
+        builder.setBackgroundInsetEnd(32)
+        builder.background = android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT)
+        val dialog = builder.create()
 
+        binder.createBtnDialog.setOnClickListener {
+            val playlistName = binder.playlistName.text
+            if(playlistName != null && playlistName.isNotEmpty()) {
+                addPlaylist(playlistName.toString())
+            }
+            dialog.dismiss()
+        }
+        binder.cancelBtnDialog.setOnClickListener { dialog.dismiss() }
+        binder.closeBtnDialog.setOnClickListener { dialog.dismiss() }
+
+        dialog.show()
     }
     private fun addPlaylist(name: String){
         var playlistExists = false
