@@ -34,31 +34,31 @@
 
 | Dark Theme | Light Theme |
 |--------------|---------------|
-|![WhatsApp Image 2025-04-15 at 15 30 06](https://github.com/user-attachments/assets/bccf95e6-9108-429b-91dd-1b320ff609e3)| ![WhatsApp Image 2025-04-15 at 17 12 08](https://github.com/user-attachments/assets/1dcb8175-1fa2-4add-9fc7-2be5d8a3b1af)
+| ![Dark Theme](screenshots/01_dark_theme.png) | ![Light Theme](screenshots/02_light_theme.png) |
 
 ### 📚 Library Views
 
 | Main Screen (Alphabet List) | Genre List | Date List |
 |--------------|---------------|----------|
-| ![](https://github.com/user-attachments/assets/0f0f8d58-4baf-47f8-ab92-2ec5adfb6708) | ![](https://github.com/user-attachments/assets/5d7e827c-16c0-45d1-9619-2d9e2eedd23b)| ![image](https://github.com/user-attachments/assets/d9c295ed-c7c4-44ab-841b-891f0ce4f2ea)
+| ![Alphabet List](screenshots/03_alphabet_list.png) | ![Genre List](screenshots/04_genre_list.png) | ![Date List](screenshots/05_date_list.png) |
 
 ### 🎼 Playlists
 
 | All Playlists | Playlist View | Edit Playlist Songs |
 |--------------|---------------|----------|
-| ![WhatsApp Image 2025-04-15 at 15 43 29](https://github.com/user-attachments/assets/e5031ba4-6969-4fd7-a5f5-45fda7afd76f)| ![WhatsApp Image 2025-04-15 at 15 45 10](https://github.com/user-attachments/assets/9c60013d-d6f1-4626-8134-97953e047591)| ![WhatsApp Image 2025-04-15 at 16 48 29](https://github.com/user-attachments/assets/021b7eb1-fe2d-4ed6-9d27-9678667167a6)
+| ![All Playlists](screenshots/06_all_playlists.png) | ![Playlist View](screenshots/07_playlist_view.png) | ![Edit Playlist Songs](screenshots/08_edit_playlist_songs.png) |
 
 ### ⚙️ Features
 
 | Favorites | Settings | Listening History |
 |--------------|---------------|----------|
-|![WhatsApp Image 2025-04-15 at 15 33 21](https://github.com/user-attachments/assets/cfede032-bd57-41e7-aea9-a30bf3cdd6c0)| ![WhatsApp Image 2025-04-15 at 16 50 00](https://github.com/user-attachments/assets/eb704912-93f8-4af6-8b17-a47671fe6c40)| ![WhatsApp Image 2025-04-15 at 15 41 19](https://github.com/user-attachments/assets/80c535d5-92b3-4647-8587-33c0df29677c)
+| ![Favorites](screenshots/09_favourites.png) | ![Settings](screenshots/10_settings.png) | ![Listening History](screenshots/11_listening_history.png) |
 
 ### 🌍 Language Support
 
 | Russian | English |
 |--------------|---------------|
-|![image](https://github.com/user-attachments/assets/990f9b9c-5fc6-465f-93ac-b64aca8418dc)| ![WhatsApp Image 2025-04-15 at 15 30 48](https://github.com/user-attachments/assets/4b4c2391-4f0b-442f-aa3f-4b477a060463)
+| ![Russian](screenshots/12_russian.png) | ![English](screenshots/13_english.png) |
 
 
 

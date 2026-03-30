@@ -139,19 +139,17 @@
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/removeAllPD"
-                            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
                             android:layout_width="wrap_content"
                             android:layout_height="52dp"
                             android:text="@string/delete_all"
-                            android:textColor="?attr/onSurface"
+                            android:textColor="?attr/primaryContainerColor"
                             android:textAllCaps="false"
                             android:textStyle="bold"
                             app:icon="@drawable/remove_icon"
                             app:iconSize="20dp"
-                            app:iconTint="?attr/onSurface"
+                            app:iconTint="?attr/primaryContainerColor"
+                            app:backgroundTint="?attr/onPrimaryContainer"
                             app:cornerRadius="26dp"
-                            app:strokeColor="?attr/outlineVariant"
-                            app:strokeWidth="1dp"
                             android:paddingHorizontal="24dp" />
 
                     </LinearLayout>

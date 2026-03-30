@@ -1,6 +1,6 @@
 <resources>
     <string name="app_name">Musicplayer4</string>
-    <string name="app_title">The Sonic Gallery</string>
+    <string name="app_title">MusicPlayer</string>
     <string name="your_collection">Your Collection</string>
     <string name="library">Library</string>
     <string name="nav_subtitle">Your Music, Your Way</string>
@@ -48,10 +48,10 @@
     <string name="your_journey">Your Journey</string>
     <string name="appearance">Appearance</string>
     <string name="theme_selection">Theme Selection</string>
-    <string name="cool_pink">Cool Pink</string>
+    <string name="cool_pink">Dark</string>
     <string name="cool_pink_desc">Deep rose accents with editorial charcoal surfaces.</string>
-    <string name="cool_blue">Cool Blue</string>
-    <string name="cool_blue_desc">Midnight sapphire tones with crisp slate highlights.</string>
+    <string name="cool_blue">Light</string>
+    <string name="cool_blue_desc">Bright cyan tones with crisp white surfaces.</string>
     <string name="localization">Localization</string>
     <string name="language_selection">Language Selection</string>
     <string name="active_label">Active</string>
