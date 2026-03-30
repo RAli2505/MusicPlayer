@@ -54,15 +54,17 @@
 |--------------|---------------|----------|
 | ![Favorites](screenshots/09_favourites.png) | ![Settings](screenshots/10_settings.png) | ![Listening History](screenshots/11_listening_history.png) |
 
+### 🎶 Player
+
+| Player |
+|--------|
+| ![Player](screenshots/14_player.png) |
+
 ### 🌍 Language Support
 
 | Russian | English |
 |--------------|---------------|
 | ![Russian](screenshots/12_russian.png) | ![English](screenshots/13_english.png) |
-
-
-
-
 
 
 

@@ -60,7 +60,7 @@
                                 android:layout_width="match_parent"
                                 android:layout_height="match_parent"
                                 android:scaleType="centerCrop"
-                                android:src="@drawable/nota_icon"
+                                android:src="@drawable/app_icon"
                                 android:contentDescription="@string/song_img" />
 
                         </com.google.android.material.card.MaterialCardView>
@@ -142,13 +142,13 @@
                             android:layout_width="wrap_content"
                             android:layout_height="52dp"
                             android:text="@string/delete_all"
-                            android:textColor="?attr/primaryContainerColor"
+                            android:textColor="?attr/onPrimaryContainer"
                             android:textAllCaps="false"
                             android:textStyle="bold"
                             app:icon="@drawable/remove_icon"
                             app:iconSize="20dp"
-                            app:iconTint="?attr/primaryContainerColor"
-                            app:backgroundTint="?attr/onPrimaryContainer"
+                            app:iconTint="?attr/onPrimaryContainer"
+                            app:backgroundTint="?attr/primaryContainerColor"
                             app:cornerRadius="26dp"
                             android:paddingHorizontal="24dp" />
 
